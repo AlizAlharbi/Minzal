@@ -5,9 +5,9 @@
   <img src="docs/images/logo-en-light.svg" alt="Minzal" height="84">
 </picture>
 
-### A fast download manager for Windows, in Arabic and English
+### A fast download manager for Windows and Linux, in Arabic and English
 
-[**Download for Windows**](https://github.com/AlizAlharbi/Minzal/releases/latest) · [Guide](docs/GUIDE.md) · [How it works](docs/ARCHITECTURE.md) · [العربية](README.ar.md)
+[**Download**](https://github.com/AlizAlharbi/Minzal/releases/latest) · [Guide](docs/GUIDE.md) · [How it works](docs/ARCHITECTURE.md) · [العربية](README.ar.md)
 
 <br>
 
@@ -45,7 +45,8 @@ The name is Arabic: منزال, "the downloading tool".
   limits, and a data allowance such as 10 GB a day.
 - **Arabic throughout.** The app, the installer and the extension are laid out from
   right to left in Arabic.
-- **Looks like Windows.** Light, dark and the accent color follow your settings.
+- **Looks at home.** Light and dark follow your system, and on Windows the accent
+  color does too.
 
 <table>
   <tr>
@@ -63,14 +64,33 @@ the [guide](docs/GUIDE.md#everything-it-does).
 
 ## Install
 
-1. Get `Minzal-0.6.0-setup.exe` from the
-   [latest release](https://github.com/AlizAlharbi/Minzal/releases/latest). The ZIP
-   there works without installing.
-2. Windows warns that the program is not signed. Choose **More info**, then
-   **Run anyway**.
-3. Open Minzal once, then [connect your browser](docs/GUIDE.md#connect-the-browser).
+Everything is in the
+[latest release](https://github.com/AlizAlharbi/Minzal/releases/latest). After
+installing, open Minzal once, then
+[connect your browser](docs/GUIDE.md#connect-the-browser).
+
+### Windows
 
 Needs 64-bit Windows 10 or 11.
+
+Run `Minzal-0.6.0-setup.exe`, or unpack the ZIP and open `minzal.exe`. Windows warns
+that the program is not signed. Choose **More info**, then **Run anyway**.
+
+### Linux
+
+Needs a 64-bit (x86-64) system with glibc 2.31 or newer, such as Ubuntu 20.04,
+Debian 11 or later.
+
+On Debian, Ubuntu, Mint and their relatives:
+
+    sudo apt install ./minzal_0.6.0_amd64.deb
+
+On other distributions, without root:
+
+    tar xf Minzal-0.6.0-linux-x86_64.tar.gz
+    ./Minzal-0.6.0-linux-x86_64/install.sh
+
+What differs from Windows is in the [guide](docs/GUIDE.md#minzal-on-linux).
 
 ## Speed
 
@@ -98,14 +118,15 @@ torrent runs, others can see your internet address, as with every torrent progra
 
 ## Build it yourself
 
-Needs Rust 1.95 or newer and, on Windows, the Visual Studio C++ build tools.
+Needs Rust 1.95 or newer and a C compiler: on Windows the Visual Studio C++ build
+tools, on Debian and Ubuntu `build-essential`.
 
     git clone https://github.com/AlizAlharbi/Minzal
     cd Minzal
     cargo build --release
 
-Then copy the `extension` folder next to `target\release\minzal.exe`. From Linux,
-`tools/package.sh` makes the Windows ZIP and installer.
+Then copy the `extension` folder next to the program in `target/release`. On Linux,
+`tools/package.sh` makes the Windows files and `tools/package-linux.sh` the Linux ones.
 
     cargo test --workspace                     engine, core and window logic
     node --test tests/browser/rules.test.cjs   rules of the extension

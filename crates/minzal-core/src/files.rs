@@ -198,9 +198,15 @@ pub fn throw_away(paths: &[PathBuf]) {
     }
 }
 
+/// Moves files to the trash of the desktop, or deletes them where there is none.
 #[cfg(not(windows))]
 pub fn throw_away(paths: &[PathBuf]) {
-    paths.iter().for_each(|p| drop(std::fs::remove_file(p)));
+    for path in paths.iter().filter(|p| p.is_absolute() && p.is_file()) {
+        if let Err(e) = trash::delete(path) {
+            tracing::info!("{} cannot go to the trash and is deleted: {e}", path.display());
+            let _ = std::fs::remove_file(path);
+        }
+    }
 }
 
 #[cfg(test)]

@@ -30,6 +30,12 @@ pub fn prepare_windows() -> Result<(), slint::PlatformError> {
             .with_winit_window_attributes_hook(|a| a.with_undecorated_shadow(true).with_active(false).with_drag_and_drop(false))
             .select()?;
     }
+    #[cfg(target_os = "linux")]
+    {
+        slint::BackendSelector::new().backend_name("winit".into()).select()?;
+        // The desktop finds the name and icon of the windows by this.
+        slint::set_xdg_app_id("minzal")?;
+    }
     Ok(())
 }
 
@@ -259,6 +265,29 @@ pub fn scale() -> f32 {
 pub fn keep_awake(_on: bool) {
     #[cfg(windows)]
     crate::windows::keep_awake(_on);
+    #[cfg(target_os = "linux")]
+    {
+        use std::process::{Child, Command, Stdio};
+        static HOLDER: std::sync::Mutex<Option<Child>> = std::sync::Mutex::new(None);
+        let mut holder = HOLDER.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(mut child) = holder.take() {
+            let _ = child.kill();
+            let _ = child.wait();
+        }
+        if _on {
+            // `tail` ends with this app, so that a crash does not keep the
+            // computer awake for ever.
+            let app = std::process::id().to_string();
+            *holder = Command::new("systemd-inhibit")
+                .args(["--what=idle", "--who=Minzal", "--why=Downloading", "tail", "-f", "/dev/null", "--pid", &app])
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+                .inspect_err(|e| tracing::info!("the computer may go to sleep: {e}"))
+                .ok();
+        }
+    }
 }
 
 /// Lets links and torrent files be dropped on a window. `_old` is the window

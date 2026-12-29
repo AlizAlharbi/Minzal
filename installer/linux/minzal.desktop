@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Minzal
+Name[ar]=منزال
+GenericName=Download manager
+GenericName[ar]=مدير تنزيلات
+Comment=Downloads files, videos and torrents
+Comment[ar]=ينزّل الملفات والفيديو والتورنت
+Exec=minzal %U
+Icon=minzal
+Terminal=false
+Categories=Network;FileTransfer;P2P;
+MimeType=x-scheme-handler/magnet;application/x-bittorrent;
+Keywords=download;torrent;video;تنزيل;تحميل;
+StartupWMClass=minzal

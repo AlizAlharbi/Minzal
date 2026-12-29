@@ -69,7 +69,7 @@ fn places(_: &Path) -> Vec<(&'static str, PathBuf)> {
     let chromium: &[&str] = if mac {
         &["Google/Chrome", "Microsoft Edge", "Chromium", "BraveSoftware/Brave-Browser"]
     } else {
-        &["google-chrome", "microsoft-edge", "chromium", "BraveSoftware/Brave-Browser"]
+        &["google-chrome", "microsoft-edge", "chromium", "BraveSoftware/Brave-Browser", "vivaldi"]
     };
     let mut list: Vec<_> = chromium
         .iter()
@@ -106,7 +106,7 @@ pub fn set_autostart(app: &Path, on: bool) -> Result<()> {
         let file = dir.join("minzal.desktop");
         if on {
             std::fs::create_dir_all(&dir)?;
-            let text = format!("[Desktop Entry]\nType=Application\nName={}\nExec=\"{}\" --hidden\n", crate::APP_NAME, app.display());
+            let text = format!("[Desktop Entry]\nType=Application\nName={}\nIcon=minzal\nExec=\"{}\" --hidden\n", crate::APP_NAME, app.display());
             std::fs::write(file, text)?;
         } else {
             let _ = std::fs::remove_file(file);

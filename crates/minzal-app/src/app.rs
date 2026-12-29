@@ -571,7 +571,7 @@ impl App {
         }
         let message = match cfg!(windows) {
             true => tr!("The downloaded files go to the Recycle Bin."),
-            false => tr!("The downloaded files will be deleted from the disk."),
+            false => tr!("The downloaded files go to the trash."),
         };
         dialogs::prompt(
             self,

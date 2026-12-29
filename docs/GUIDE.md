@@ -2,21 +2,24 @@
 
 ## Install
 
-Run `Minzal-…-setup.exe`, or unpack the ZIP anywhere and open `minzal.exe`.
+On Windows, run `Minzal-…-setup.exe`, or unpack the ZIP anywhere and open `minzal.exe`.
 Windows shows a SmartScreen warning because the program is not signed: choose
 **More info**, then **Run anyway**.
 
-Minzal follows the display language of Windows. To choose Arabic or English
+On Linux, install the `.deb` with `sudo apt install ./minzal_…_amd64.deb`, or unpack
+the `.tar.gz` and run `install.sh`, which needs no root.
+
+Minzal follows the language of your system. To choose Arabic or English
 yourself, open Settings > General > Language.
 
-Versions up to 0.5 were called Haul. Install Minzal over it: it keeps the list, the
+On Windows, versions up to 0.5 were called Haul. Install Minzal over it: it keeps the list, the
 settings, unfinished downloads and the connected browser, and removes Haul. With
 the ZIP, copy the new files over the old folder.
 
 ## Connect the browser
 
 Open Minzal once first. The extension is in the `extension` folder next to
-`minzal.exe`; Settings > Browser shows where.
+the program; Settings > Browser shows where.
 
 * **Chrome, Edge, Brave, Vivaldi, Opera**: open `chrome://extensions`, switch on
   *Developer mode*, choose *Load unpacked* and pick that folder.
@@ -27,6 +30,27 @@ Open Minzal once first. The extension is in the `extension` folder next to
 
 Hold **Alt** while you click to leave one download to the browser. Private
 windows are always left alone.
+
+## Minzal on Linux
+
+Only the x86-64 version has been built. These things differ from Windows:
+
+* Finished files can't be dragged out of the window, and links can't be dropped on it.
+  Use **Open**, **Folder** and paste instead.
+* The accent color of the desktop is not followed, and the taskbar shows no progress.
+* On Wayland, the desktop decides where windows open, so they may not be in the middle.
+* Some desktops, such as GNOME, show no tray icons. If you closed the window, open Minzal
+  from the menu again and it comes back.
+* Saved passwords are not encrypted. Only your user account can read the file.
+* FFmpeg comes from your distribution. Install its `ffmpeg` package for videos from
+  YouTube and others that keep picture and sound apart.
+* Browsers installed as Snap or Flatpak are shut off from other programs and may not
+  reach Minzal. Firefox on Ubuntu is a Snap. Browsers from a `.deb` or `.rpm` are not.
+* To open magnet links with Minzal, choose it in the settings of your desktop, or run
+  `xdg-mime default minzal.desktop x-scheme-handler/magnet application/x-bittorrent`.
+
+To remove it, run `sudo apt remove minzal`, or `install.sh --remove`. The list and
+settings stay in `~/.local/share/Minzal`.
 
 ## Open magnet links and torrent files
 
@@ -47,7 +71,7 @@ extension, then choose the quality, subtitles or only the sound. Minzal also
 recognizes Facebook, Vimeo, Reddit, Dailymotion, Twitch and others. On any other
 page, press **Find a video on it**: [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 knows many more sites, and searches those it does not know. The first
-time, Minzal fetches yt-dlp and Deno (about 70 MB together), and FFmpeg (about
+time, Minzal fetches yt-dlp and Deno (about 70 MB together), and on Windows FFmpeg (about
 95 MB) when a site keeps picture and sound apart, as YouTube does. It checks
 them against their published checksums and keeps them up to date.
 

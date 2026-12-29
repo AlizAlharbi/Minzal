@@ -715,8 +715,8 @@ msgstr "تمت إزالة {}"
 msgid "The downloaded files go to the Recycle Bin."
 msgstr "ستُنقل الملفات المنزّلة إلى سلة المحذوفات."
 
-msgid "The downloaded files will be deleted from the disk."
-msgstr "ستُحذف الملفات المنزّلة من القرص."
+msgid "The downloaded files go to the trash."
+msgstr "ستُنقل الملفات المنزّلة إلى سلة المهملات."
 
 msgid "In KB per second. 1024 is 1 MB per second, and 0 is no limit."
 msgstr "بالكيلوبايت في الثانية. 1024 تعني 1 ميغابايت في الثانية، و0 بلا حد."
@@ -1605,8 +1605,8 @@ msgstr[3] "{n} ملفات حتى الآن، الصفحات التي بُحث ف�
 msgstr[4] "{n} ملفًا حتى الآن، الصفحات التي بُحث فيها: {}"
 msgstr[5] "{n} ملف حتى الآن، الصفحات التي بُحث فيها: {}"
 
-msgid "Download manager for Windows"
-msgstr "مدير تنزيلات لويندوز"
+msgid "Download manager"
+msgstr "مدير تنزيلات"
 
 msgid "Version {}"
 msgstr "الإصدار {}"

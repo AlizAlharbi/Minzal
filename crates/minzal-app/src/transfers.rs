@@ -275,6 +275,7 @@ fn open(app: &Rc<App>, list: Vec<Transfer>, focus: bool) {
     let (a, weak2) = (app.clone(), weak.clone());
     w.on_drag(move |id| drag(&weak2, path(&a, id).into_iter().collect()));
     let a = app.clone();
+    w.set_can_drag(cfg!(windows));
     w.on_drag_all(move || {
         let Some(w) = weak.upgrade() else { return };
         let done = w.get_items().iter().filter(|t| t.state == RowState::Done).filter_map(|t| path(&a, t.id)).collect();
