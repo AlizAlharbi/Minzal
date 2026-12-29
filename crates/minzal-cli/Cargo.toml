@@ -1,0 +1,13 @@
+[package]
+name = "minzal-cli"
+description = "Minzal from the command line"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+minzal-core.workspace = true
+tokio.workspace = true
+url.workspace = true
+clap = { version = "4", features = ["derive"] }

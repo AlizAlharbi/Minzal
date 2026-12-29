@@ -1,0 +1,522 @@
+import { LineEdit, ListView, Palette } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppWindow } from "window.slint";
+import { ToolButton, SideItem, Label, Hint, PieceMap, Piece, Bar } from "widgets.slint";
+
+export enum RowState { queued, active, paused, done, failed }
+
+export struct Row {
+    id: int,
+    name: string,
+    kind: int,
+    state: RowState,
+    status: string,
+    size: string,
+    speed: string,
+    left: string,
+    added: string,
+    progress: float,
+    selected: bool,
+}
+
+export struct SideEntry {
+    title: string,
+    kind: int,
+    count: int,
+    // Which list this shows. Understood by the Rust side.
+    key: string,
+    stopped: bool,
+}
+
+export struct Details {
+    name: string,
+    address: string,
+    folder: string,
+    message: string,
+    failed: bool,
+    connections: string,
+    amount: string,
+    resumable: string,
+}
+
+export global Icons {
+    pure public function of(kind: int) -> image {
+        kind == 1 ? @image-url("icons/archive.svg")
+        : kind == 2 ? @image-url("icons/program.svg")
+        : kind == 3 ? @image-url("icons/video.svg")
+        : kind == 4 ? @image-url("icons/music.svg")
+        : kind == 5 ? @image-url("icons/document.svg")
+        : kind == 6 ? @image-url("icons/image.svg")
+        : kind == 10 ? @image-url("icons/all.svg")
+        : kind == 11 ? @image-url("icons/active.svg")
+        : kind == 12 ? @image-url("icons/done.svg")
+        : kind == 13 ? @image-url("icons/failed.svg")
+        : kind == 14 ? @image-url("icons/queue.svg")
+        : @image-url("icons/file.svg")
+    }
+}
+
+component Column {
+    in property <string> title;
+    in property <int> index;
+    in property <int> sorted;
+    in property <bool> descending;
+    in property <TextHorizontalAlignment> align: right;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: @tr("Sort by {}", title);
+    accessible-action-default => { root.clicked(); }
+    TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        alignment: root.align == TextHorizontalAlignment.left ? start : end;
+        spacing: 3px;
+        Text {
+            text: root.title;
+            color: root.sorted == root.index ? Theme.text : Theme.muted;
+            font-size: Theme.small;
+            vertical-alignment: center;
+        }
+        if root.sorted == root.index: Image {
+            y: (parent.height - self.height) / 2;
+            width: 12px;
+            height: 12px;
+            source: root.descending ? @image-url("icons/down.svg") : @image-url("icons/up.svg");
+            colorize: Theme.muted;
+        }
+    }
+}
+
+export component MainWindow inherits AppWindow {
+    title: @tr("Minzal");
+    dialog: false;
+    min-width: 920px;
+    min-height: 500px;
+    preferred-width: 1080px;
+    preferred-height: 700px;
+
+    in property <[SideEntry]> places;
+    in property <[SideEntry]> categories;
+    in property <[SideEntry]> queues;
+    in-out property <string> place: "all";
+    in property <[Row]> rows;
+    in property <int> selected-count;
+    // 1 if the selected torrents can be shared, 2 if they are.
+    in property <int> sharing;
+    in property <bool> has-details;
+    in property <Details> details;
+    in property <[Piece]> pieces;
+    in property <string> total-speed;
+    in property <string> summary;
+    in property <string> traffic;
+    // The row that the keyboard is at. The list scrolls to it.
+    in property <int> current-row: -1;
+    in property <string> notice;
+    in property <bool> can-undo;
+    in property <bool> has-page;
+    in-out property <bool> limit-on;
+    in property <string> limit-text;
+    in-out property <int> sort-column: 5;
+    in-out property <bool> sort-descending: true;
+    in property <bool> filtered;
+    in-out property <string> search;
+
+    callback add;
+    callback start-selected;
+    callback pause-selected;
+    callback remove(bool);
+    callback start-all;
+    callback pause-all;
+    callback toggle-limit;
+    callback open-settings;
+    callback open-grabber;
+    callback open-queue(string);
+    callback toggle-queue(string);
+    callback choose-place(string);
+    callback row-clicked(int, bool, bool);
+    in property <bool> can-unpack;
+    callback unpack;
+    callback row-menu(int);
+    callback select-all;
+    callback move-selection(int, bool);
+    callback open-file;
+    callback drag-files;
+    callback open-folder;
+    callback copy-link;
+    callback rename;
+    callback move-files;
+    callback remove-finished;
+    // In kB per second. 0 is no limit, and less than that asks.
+    callback limit-selected(int);
+    callback change-link;
+    callback restart;
+    callback share(bool);
+    callback shift(bool);
+    callback move-to-queue(string);
+    callback sort(int);
+    callback dismiss-notice;
+    callback undo;
+    callback open-page;
+    callback search-changed;
+
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Delete) { root.remove(false); return accept; }
+            if (e.modifiers.control && e.text == "z" && root.can-undo) { root.undo(); return accept; }
+            if (e.modifiers.control && e.text == "f") { search-edit.focus(); return accept; }
+            if (e.text == Key.Escape && root.search != "") { root.search = ""; root.search-changed(); keys.focus(); return accept; }
+            if (e.modifiers.control && e.text == "a") { root.select-all(); return accept; }
+            if (e.modifiers.control && (e.text == "n" || e.text == "v")) { root.add(); return accept; }
+            if (e.modifiers.control && e.text == "c") { root.copy-link(); return accept; }
+            if (e.text == Key.UpArrow) { root.move-selection(-1, e.modifiers.shift); return accept; }
+            if (e.text == Key.DownArrow) { root.move-selection(1, e.modifiers.shift); return accept; }
+            if (e.text == Key.PageUp) { root.move-selection(-10, e.modifiers.shift); return accept; }
+            if (e.text == Key.PageDown) { root.move-selection(10, e.modifiers.shift); return accept; }
+            if (e.text == Key.Home) { root.move-selection(-1000000, e.modifiers.shift); return accept; }
+            if (e.text == Key.End) { root.move-selection(1000000, e.modifiers.shift); return accept; }
+            if (e.text == Key.F2 && root.selected-count == 1) { root.rename(); return accept; }
+            if (e.text == Key.Return) { root.open-file(); return accept; }
+            if (e.text == " ") { root.start-or-pause(); return accept; }
+            if (e.text == Key.Menu && root.selected-count > 0) { row-actions.show({ x: 420px, y: 200px }); return accept; }
+            reject
+        }
+
+        row-actions := ContextMenuArea {
+            x: 0; y: 0; width: 0; height: 0;
+            Menu {
+                MenuItem { title: @tr("Open"); activated => { root.open-file(); } }
+                MenuItem { title: @tr("Show in folder"); activated => { root.open-folder(); } }
+                if root.selected-count == 1: MenuItem { title: @tr("Rename"); activated => { root.rename(); } }
+                MenuItem { title: @tr("Move to another folder"); activated => { root.move-files(); } }
+                if root.can-unpack: MenuItem { title: @tr("Unpack"); activated => { root.unpack(); } }
+                MenuSeparator { }
+                MenuItem { title: @tr("Start"); activated => { root.start-selected(); } }
+                MenuItem { title: @tr("Pause"); activated => { root.pause-selected(); } }
+                MenuItem { title: @tr("Download again"); activated => { root.restart(); } }
+                if root.sharing == 1: MenuItem { title: @tr("Share with others"); activated => { root.share(true); } }
+                if root.sharing == 2: MenuItem { title: @tr("Stop sharing"); activated => { root.share(false); } }
+                MenuSeparator { }
+                if root.has-page: MenuItem { title: @tr("Open the page it came from"); activated => { root.open-page(); } }
+                MenuItem { title: @tr("Copy link"); activated => { root.copy-link(); } }
+                MenuItem { title: @tr("Replace link"); activated => { root.change-link(); } }
+                Menu {
+                    title: @tr("Limit its speed");
+                    MenuItem { title: @tr("No limit"); activated => { root.limit-selected(0); } }
+                    MenuItem { title: @tr("500 KB/s"); activated => { root.limit-selected(500); } }
+                    MenuItem { title: @tr("1 MB/s"); activated => { root.limit-selected(1024); } }
+                    MenuItem { title: @tr("5 MB/s"); activated => { root.limit-selected(5120); } }
+                    MenuItem { title: @tr("Another limit"); activated => { root.limit-selected(-1); } }
+                }
+                Menu {
+                    title: @tr("Queue");
+                    MenuItem { title: @tr("Earlier"); activated => { root.shift(true); } }
+                    MenuItem { title: @tr("Later"); activated => { root.shift(false); } }
+                    MenuSeparator { }
+                    for q in root.queues: MenuItem { title: @tr("Move to {}", q.title); activated => { root.move-to-queue(q.key); } }
+                }
+                MenuSeparator { }
+                MenuItem { title: @tr("Remove from list"); activated => { root.remove(false); } }
+                MenuItem { title: @tr("Remove and delete file"); activated => { root.remove(true); } }
+                MenuItem { title: @tr("Remove all finished from list"); activated => { root.remove-finished(); } }
+            }
+        }
+
+        VerticalLayout {
+            // Toolbar
+            Rectangle {
+                height: 50px;
+                background: Theme.panel;
+                HorizontalLayout {
+                    // Keeps the buttons, which depend on the width, out of it.
+                    x: 0;
+                    padding: 8px;
+                    spacing: 2px;
+                    ToolButton { text: @tr("Add"); primary: true; icon: @image-url("icons/add.svg"); clicked => { root.add(); } }
+                    Rectangle { width: 8px; }
+                    ToolButton { text: @tr("Start"); icon: @image-url("icons/start.svg"); enabled: root.selected-count > 0; clicked => { root.start-selected(); } }
+                    ToolButton { text: @tr("Pause"); icon: @image-url("icons/pause.svg"); enabled: root.selected-count > 0; clicked => { root.pause-selected(); } }
+                    ToolButton { text: @tr("Remove"); icon: @image-url("icons/delete.svg"); enabled: root.selected-count > 0; clicked => { root.remove(false); } }
+                    Rectangle { width: 17px; Rectangle { width: 1px; height: 22px; background: Theme.line; } }
+                    ToolButton { text: @tr("Start all"); clicked => { root.start-all(); } }
+                    ToolButton { text: @tr("Pause all"); clicked => { root.pause-all(); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    search-edit := LineEdit {
+                        min-width: 110px;
+                        preferred-width: 190px;
+                        max-width: 190px;
+                        placeholder-text: @tr("Search");
+                        text <=> root.search;
+                        edited => { root.search-changed(); }
+                    }
+                    Rectangle { width: 6px; }
+                    ToolButton {
+                        text: root.limit-on ? root.limit-text : @tr("Limit speed");
+                        icon: @image-url("icons/speed.svg");
+                        on: root.limit-on;
+                        clicked => { root.toggle-limit(); }
+                    }
+                    ToolButton { text: @tr("Grab a site"); compact: root.width < 980px; icon: @image-url("icons/site.svg"); clicked => { root.open-grabber(); } }
+                    ToolButton { text: @tr("Settings"); compact: root.width < 980px; icon: @image-url("icons/settings.svg"); clicked => { root.open-settings(); } }
+                }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+            }
+
+            HorizontalLayout {
+                // Places
+                Rectangle {
+                    width: 200px;
+                    VerticalLayout {
+                        padding: 10px;
+                        alignment: start;
+                        spacing: 1px;
+                        for e in root.places: SideItem {
+                            text: e.title; icon: Icons.of(e.kind); count: e.count;
+                            selected: root.place == e.key;
+                            clicked => { root.choose-place(e.key); }
+                        }
+                        Rectangle { height: 13px; Rectangle { height: 1px; background: Theme.line; } }
+                        for e in root.categories: SideItem {
+                            text: e.title; icon: Icons.of(e.kind); count: e.count;
+                            selected: root.place == e.key;
+                            clicked => { root.choose-place(e.key); }
+                        }
+                        Rectangle { height: 13px; Rectangle { height: 1px; background: Theme.line; } }
+                        for e in root.queues: ContextMenuArea {
+                            height: 32px;
+                            Menu {
+                                MenuItem { title: e.stopped ? @tr("Start queue") : @tr("Stop queue"); activated => { root.toggle-queue(e.key); } }
+                                MenuItem { title: @tr("Queue settings"); activated => { root.open-queue(e.key); } }
+                            }
+                            SideItem {
+                                width: 100%;
+                                text: e.stopped ? @tr("{} (stopped)", e.title) : e.title;
+                                icon: Icons.of(e.kind); count: e.count; dimmed: e.stopped;
+                                selected: root.place == e.key;
+                                clicked => { root.choose-place(e.key); }
+                            }
+                        }
+                        SideItem { text: @tr("New queue"); dimmed: true; icon: @image-url("icons/add.svg"); clicked => { root.open-queue(""); } }
+                    }
+                }
+
+                // The list
+                VerticalLayout {
+                    Rectangle {
+                        vertical-stretch: 1;
+                        background: Theme.panel;
+                        Rectangle { x: 0; width: 1px; background: Theme.line; }
+
+                        VerticalLayout {
+                            padding-left: 1px;
+                            if root.notice != "": Rectangle {
+                                height: 38px;
+                                background: Theme.accent-soft;
+                                HorizontalLayout {
+                                    padding-left: 16px;
+                                    padding-right: 6px;
+                                    Label { text: root.notice; horizontal-stretch: 1; overflow: elide; }
+                                    if root.can-undo: VerticalLayout { alignment: center; ToolButton { text: @tr("Undo"); on: true; clicked => { root.undo(); } } }
+                                    VerticalLayout { alignment: center; ToolButton { text: @tr("Dismiss"); clicked => { root.dismiss-notice(); } } }
+                                }
+                            }
+                            HorizontalLayout {
+                                height: 30px;
+                                padding-left: 48px;
+                                padding-right: 22px;
+                                spacing: 14px;
+                                Column { title: @tr("Name"); index: 0; align: left; horizontal-stretch: 1; min-width: 160px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(0); } }
+                                Column { title: @tr("Size"); index: 1; width: 76px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(1); } }
+                                Column { title: @tr("Status"); index: 2; width: 92px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(2); } }
+                                Column { title: @tr("Speed"); index: 3; width: 82px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(3); } }
+                                Column { title: @tr("Time left"); index: 4; width: 72px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(4); } }
+                                Column { title: @tr("Added"); index: 5; width: 86px; sorted: root.sort-column; descending: root.sort-descending; clicked => { root.sort(5); } }
+                            }
+                            Rectangle { height: 1px; background: Theme.line; }
+
+                            if root.rows.length == 0: VerticalLayout {
+                                alignment: center;
+                                spacing: 6px;
+                                Text {
+                                    text: root.filtered ? @tr("Nothing here") : @tr("Copy a link, then press Add");
+                                    color: Theme.text;
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    horizontal-alignment: center;
+                                }
+                                if !root.filtered: Text {
+                                    text: @tr("Files, magnet links, and videos from YouTube, TikTok, Instagram, X and many other sites.");
+                                    color: Theme.muted;
+                                    horizontal-alignment: center;
+                                }
+                            }
+
+                            if root.rows.length > 0: list := ListView {
+                                    property <int> current: root.current-row;
+                                    changed current => {
+                                        if (self.current >= 0) {
+                                            self.content-y = min(0px, max(-46px * self.current, min(self.content-y, self.visible-height - 46px * (self.current + 1))));
+                                        }
+                                    }
+                                    for row in root.rows: Rectangle {
+                                        height: 46px;
+                                        background: row.selected ? Theme.accent-soft : area.has-hover ? Theme.hover : transparent;
+                                        accessible-role: list-item;
+                                        accessible-label: @tr("{}, {}", row.name, row.status);
+                                        accessible-item-selectable: true;
+                                        accessible-item-selected: row.selected;
+                                        area := TouchArea {
+                                            pointer-event(e) => {
+                                                if (e.kind == PointerEventKind.down) {
+                                                    keys.focus();
+                                                    if (e.button == PointerEventButton.left) {
+                                                        root.row-clicked(row.id, e.modifiers.control, e.modifiers.shift);
+                                                    } else if (e.button == PointerEventButton.right) {
+                                                        // Select first, then open the menu for it.
+                                                        root.row-menu(row.id);
+                                                        row-actions.show({
+                                                            x: (area.absolute-position.x + area.mouse-x - row-actions.absolute-position.x) * (Theme.rtl ? -1 : 1),
+                                                            y: area.absolute-position.y + area.mouse-y - row-actions.absolute-position.y,
+                                                        });
+                                                    }
+                                                }
+                                            }
+                                            // Finished files can be dragged into other programs.
+                                            moved => {
+                                                if (self.pressed && row.state == RowState.done && !self.dragged
+                                                    && (abs(self.mouse-x - self.pressed-x) > 8px || abs(self.mouse-y - self.pressed-y) > 8px)) {
+                                                    self.dragged = true;
+                                                    root.drag-files();
+                                                }
+                                            }
+                                            changed pressed => { self.dragged = false; }
+                                            property <bool> dragged;
+                                            double-clicked => { root.open-file(); }
+                                        }
+                                        HorizontalLayout {
+                                            padding-left: 16px;
+                                            padding-right: 22px;
+                                            spacing: 14px;
+                                            Image {
+                                                y: (parent.height - self.height) / 2;
+                                                width: 18px;
+                                                height: 18px;
+                                                source: Icons.of(row.kind);
+                                                colorize: row.state == RowState.active ? Theme.accent : Theme.muted;
+                                            }
+                                            VerticalLayout {
+                                                horizontal-stretch: 1;
+                                                min-width: 160px;
+                                                alignment: center;
+                                                spacing: 6px;
+                                                Text {
+                                                    text: row.name;
+                                                    color: Theme.text;
+                                                    font-size: Theme.body;
+                                                    overflow: elide;
+                                                    horizontal-alignment: left;
+                                                }
+                                                if row.state != RowState.done: Bar {
+                                                    value: row.progress;
+                                                    color: row.state == RowState.failed ? Theme.bad
+                                                        : row.state == RowState.active ? Theme.accent : Theme.muted;
+                                                }
+                                            }
+                                            Text { width: 76px; text: row.size; color: Theme.muted; vertical-alignment: center; horizontal-alignment: right; }
+                                            Text {
+                                                width: 92px; text: row.status; vertical-alignment: center; horizontal-alignment: right; overflow: elide;
+                                                color: row.state == RowState.failed ? Theme.bad : row.state == RowState.active ? Theme.accent
+                                                    : row.state == RowState.paused ? Theme.wait : Theme.muted;
+                                            }
+                                            Text { width: 82px; text: row.speed; color: Theme.text; vertical-alignment: center; horizontal-alignment: right; }
+                                            Text { width: 72px; text: row.left; color: Theme.muted; vertical-alignment: center; horizontal-alignment: right; }
+                                            Text { width: 86px; text: row.added; color: Theme.muted; vertical-alignment: center; horizontal-alignment: right; }
+                                        }
+                                    }
+                            }
+                        }
+                    }
+
+                    // Details of the selected download
+                    if root.has-details: Rectangle {
+                        height: 138px;
+                        background: Theme.panel;
+                        Rectangle { x: 0; width: 1px; background: Theme.line; }
+                        Rectangle { y: 0; height: 1px; background: Theme.line; }
+                        VerticalLayout {
+                            padding: 14px;
+                            padding-left: 17px;
+                            padding-right: 22px;
+                            spacing: 9px;
+                            HorizontalLayout {
+                                spacing: 16px;
+                                Text { text: root.details.name; color: Theme.text; font-size: Theme.title; font-weight: 600; overflow: elide; horizontal-stretch: 1; horizontal-alignment: left; }
+                                Text { text: root.details.amount; color: Theme.text; vertical-alignment: center; }
+                            }
+                            PieceMap { pieces: root.pieces; }
+                            HorizontalLayout {
+                                spacing: 16px;
+                                Text {
+                                    text: root.details.message;
+                                    color: root.details.failed ? Theme.bad : Theme.muted;
+                                    font-size: Theme.small; overflow: elide; horizontal-stretch: 1; horizontal-alignment: left;
+                                }
+                                Text { text: root.details.connections; color: Theme.muted; font-size: Theme.small; }
+                                Text { text: root.details.resumable; color: Theme.muted; font-size: Theme.small; }
+                            }
+                            Text { text: root.details.address; color: Theme.muted; font-size: Theme.small; overflow: elide; horizontal-alignment: left; }
+                            Text { text: root.details.folder; color: Theme.muted; font-size: Theme.small; overflow: elide; horizontal-alignment: left; }
+                        }
+                    }
+                }
+            }
+
+            // Status line
+            Rectangle {
+                height: 28px;
+                background: Theme.window;
+                Rectangle { y: 0; height: 1px; background: Theme.line; }
+                HorizontalLayout {
+                    padding-left: 20px;
+                    padding-right: 22px;
+                    Text { text: root.summary; color: Theme.muted; font-size: Theme.small; vertical-alignment: center; horizontal-stretch: 1; }
+                    Text { text: root.traffic; color: Theme.muted; font-size: Theme.small; vertical-alignment: center; }
+                    Rectangle { width: root.total-speed == "" ? 0px : 16px; }
+                    Text { text: root.total-speed; color: Theme.text; font-size: Theme.small; font-weight: 600; vertical-alignment: center; }
+                }
+            }
+        }
+    }
+
+    callback start-or-pause;
+}
+
+export component Tray inherits SystemTrayIcon {
+    icon: @image-url("icons/app-small.svg");
+    title: @tr("Minzal");
+    in property <string> tip: @tr("Minzal");
+    tooltip: tip;
+    callback show-window;
+    in-out property <bool> notify;
+    in-out property <bool> limit-on;
+    callback add;
+    callback start-all;
+    callback pause-all;
+    callback toggle-limit;
+    callback toggle-notify;
+    callback open-settings;
+    callback quit;
+    clicked => { root.show-window(); }
+    Menu {
+        MenuItem { title: @tr("Open Minzal"); activated => { root.show-window(); } }
+        MenuItem { title: @tr("Add a download"); activated => { root.add(); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Start all"); activated => { root.start-all(); } }
+        MenuItem { title: @tr("Pause all"); activated => { root.pause-all(); } }
+        MenuItem { title: @tr("Limit speed"); checkable: true; checked <=> root.limit-on; activated => { root.toggle-limit(); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Notify in the background"); checkable: true; checked <=> root.notify; activated => { root.toggle-notify(); } }
+        MenuItem { title: @tr("Settings"); activated => { root.open-settings(); } }
+        MenuItem { title: @tr("Quit"); activated => { root.quit(); } }
+    }
+}

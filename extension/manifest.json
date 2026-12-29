@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Minzal",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "version": "0.6.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2nZ1bmDFNMdoJpB34rGtVrwDZ0N7OVuVpZ6ND3cRjdosZztn8D2TjZxDgAZA3nfPeJHrRc29TJ/Ag0dSchDvvqHd2Wve9CDqsyyg2sEKFaU29rObEmcfhc/6IIC+8L1pOBWpWmE7xGqz7o8lDZjibUtgax+D+SHXdhYdzMC9lmIqah7jJWAHyzI5aMrGh5/bu6Jh0tlBY32k19CbishGOCD1VyIn1qhC/ifJP6OSl7TENUTagrGuiAvqwKzE74JPnwFnF9xufaafwvAyhzO3X9KN6S6OnZoDUoLqktbivPAZEpHHJviO+veqaMr7Rc6fe99UgrxytfflUSFKmrNDewIDAQAB",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "minzal@minzal.download",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Minzal", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js", "scripts": ["rules.js", "texts.js", "background.js"] },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["texts.js", "content.js"], "run_at": "document_start", "all_frames": true }
+  ],
+  "permissions": ["contextMenus", "cookies", "downloads", "nativeMessaging", "scripting", "storage", "webRequest"],
+  "host_permissions": ["<all_urls>"]
+}

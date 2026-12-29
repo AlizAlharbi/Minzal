@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+  --panel: light-dark(#fff, #1c1f23);
+  --text: light-dark(#1a2026, #e8ebee);
+  --muted: light-dark(#5b6671, #969fa9);
+  --line: light-dark(#dfe3e8, #2d3238);
+  --hover: light-dark(#dfebf6, #1b323d);
+  --bad: light-dark(#b3301f, #f08a7c);
+  --accent: light-dark(#005fb8, #60cdff);
+}
+body { width: 320px; margin: 0; padding: 14px; box-sizing: border-box; background: var(--panel); color: var(--text); font: 13px system-ui, sans-serif; }
+h1 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+ul { max-height: 260px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+li button { width: 100%; padding: 8px; border: 0; background: none; text-align: start; }
+li small { display: block; color: var(--muted); }
+li span, li small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li span { display: block; }
+/* A name keeps its own direction, so that its end is what gets cut off. */
+:dir(rtl) > li span { text-align: right; }
+#none { margin: 0; color: var(--muted); }
+#problem { margin: 0 0 12px; color: var(--bad); }
+#choices { display: grid; gap: 10px; margin: 14px 0; padding-top: 14px; border-top: 1px solid var(--line); }
+label { display: flex; gap: 8px; align-items: center; }
+label small { color: var(--muted); }
+input { margin: 0; accent-color: var(--accent); }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; padding: 8px; border: 1px solid var(--line); background: none; }
+button { border-radius: 6px; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: var(--hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

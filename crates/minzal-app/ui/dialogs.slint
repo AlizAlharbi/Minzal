@@ -1,0 +1,641 @@
+import { Button, CheckBox, ComboBox, LineEdit, SpinBox, Switch, TabWidget, TextEdit, ListView, ScrollView, AboutSlint, Spinner } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppWindow } from "window.slint";
+import { Label, Hint } from "widgets.slint";
+
+component Field inherits HorizontalLayout {
+    in property <string> label;
+    spacing: 12px;
+    Label { text: root.label; width: 104px; color: Theme.muted; }
+    @children
+}
+
+component Section inherits Text {
+    color: Theme.text;
+    font-size: Theme.title;
+    font-weight: 600;
+}
+
+export struct Pick {
+    name: string,
+    detail: string,
+    checked: bool,
+}
+
+export component AddWindow inherits AppWindow {
+    title: many ? @tr("Add {n} download" | "Add {n} downloads" % pick-count) : videos ? @tr("Add videos") : torrent ? @tr("Add a torrent") : @tr("Add a download");
+    min-width: 600px;
+    preferred-width: 640px;
+
+    in-out property <string> links;
+    // Puts the cursor into the name: the link came from a browser.
+    in property <bool> choose-name;
+    in property <bool> many;
+    // The files of a torrent are shown in `picks`.
+    in property <bool> torrent;
+    // So are the videos of a page that has several.
+    in property <bool> videos;
+    // And the files in a ZIP, once somebody looked inside.
+    in property <bool> zip;
+    in property <bool> can-look-inside;
+    // The link leads to a page and not to a file.
+    in property <bool> is-page;
+    // Those that match `filter`.
+    in-out property <[Pick]> picks;
+    in-out property <string> filter;
+    in property <int> pick-count;
+    // What is chosen of them, in words.
+    in property <string> chosen;
+    private property <bool> listed: many || torrent || videos || zip;
+    in-out property <string> name;
+    in-out property <string> folder;
+    // What kind of file it is, if those have a folder of their own.
+    in property <string> category;
+    in-out property <bool> keep-folder;
+    in property <[string]> queues;
+    in-out property <int> queue;
+    // What the server said about the file.
+    in property <string> answer;
+    in property <bool> answer-is-bad;
+    in property <bool> checking;
+    in-out property <bool> more;
+    in-out property <string> mirrors;
+    in-out property <string> user;
+    in-out property <string> password;
+    in-out property <bool> remember;
+    in-out property <string> checksum;
+    in-out property <string> referrer;
+    in-out property <int> connections: 32;
+    in-out property <int> limit;
+    in property <[string]> qualities;
+    in-out property <int> quality;
+    in property <[string]> subtitles;
+    in-out property <int> subtitle;
+    in property <string> error;
+    // The same thing is in the list already. In words, and what can be done.
+    in property <string> known;
+    in property <bool> known-done;
+
+    callback open-known;
+    callback reveal-known;
+    callback go-on-known;
+    callback links-edited;
+    callback open-file;
+    callback name-changed;
+    callback look-inside;
+    callback find-video;
+    callback pick-all(bool);
+    callback picked;
+    callback filter-changed;
+    callback browse;
+    callback submit(bool);
+    callback cancel;
+
+    forward-focus: links-edit;
+    FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            // Held down since the window before this one.
+            if (e.text == Key.Return && e.repeat) { return accept; }
+            if (e.text == Key.Return && links-edit.has-focus) { root.submit(true); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+            links-edit := TextEdit {
+                height: root.many ? 92px : 62px;
+                text <=> root.links;
+                wrap: char-wrap;
+                placeholder-text: @tr("Paste one or more links: files, magnet links, or pages with a video");
+                edited => { root.links-edited(); }
+            }
+            HorizontalLayout {
+                height: 28px;
+                spacing: 8px;
+                if root.checking: Spinner { y: (parent.height - self.height) / 2; indeterminate: true; width: 16px; height: 16px; }
+                Text {
+                    text: root.answer;
+                    color: root.answer-is-bad ? Theme.bad : Theme.muted;
+                    overflow: elide;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                if root.listed && root.pick-count > 8: LineEdit {
+                    width: 170px;
+                    placeholder-text: @tr("Find, such as mp4");
+                    text <=> root.filter;
+                    edited => { root.filter-changed(); }
+                }
+                if root.listed && root.pick-count > 1: Button { text: @tr("None"); clicked => { root.pick-all(false); } }
+                if root.listed && root.pick-count > 1: Button { text: @tr("All"); clicked => { root.pick-all(true); } }
+                if root.can-look-inside && !root.zip: Button { text: @tr("Look inside"); enabled: !root.checking; clicked => { root.look-inside(); } }
+                if root.is-page: Button { text: @tr("Find a video on it"); enabled: !root.checking; clicked => { root.find-video(); } }
+                if !root.listed && !root.can-look-inside && !root.is-page: Button { text: @tr("Open a file"); clicked => { root.open-file(); } }
+            }
+            if root.known != "": Rectangle {
+                height: 46px;
+                border-radius: Theme.radius;
+                background: Theme.accent-soft;
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 7px;
+                    spacing: 8px;
+                    Text { text: root.known; color: Theme.text; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                    if root.known-done: VerticalLayout { alignment: center; Button { text: @tr("Open"); clicked => { root.open-known(); } } }
+                    if root.known-done: VerticalLayout { alignment: center; Button { text: @tr("Show in folder"); clicked => { root.reveal-known(); } } }
+                    if !root.known-done: VerticalLayout { alignment: center; Button { text: @tr("Go on with it"); clicked => { root.go-on-known(); } } }
+                }
+            }
+            if root.listed: Rectangle {
+                height: 190px;
+                border-width: 1px;
+                border-color: Theme.line;
+                border-radius: Theme.radius;
+                background: Theme.panel;
+                ListView {
+                    for p in root.picks: HorizontalLayout {
+                        height: 28px;
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 10px;
+                        CheckBox { text: p.name; checked <=> p.checked; horizontal-stretch: 1; toggled => { root.picked(); } }
+                        Text { text: p.detail; color: Theme.muted; font-size: Theme.small; vertical-alignment: center; overflow: elide; max-width: 220px; }
+                    }
+                }
+            }
+            if root.chosen != "": Text { text: root.chosen; color: Theme.muted; overflow: elide; }
+            if !root.many && !root.videos: Field {
+                label: @tr("Name");
+                LineEdit { text <=> root.name; placeholder-text: @tr("From the server"); horizontal-stretch: 1; edited => { root.name-changed(); } accepted => { root.submit(true); } property <bool> chosen: root.choose-name; changed chosen => { self.focus(); } }
+            }
+            if root.qualities.length > 0: Field {
+                label: @tr("Quality");
+                ComboBox { model: root.qualities; current-index <=> root.quality; width: 170px; }
+                if root.subtitles.length > 1: Label { text: @tr("Subtitles"); color: Theme.muted; }
+                if root.subtitles.length > 1: ComboBox { model: root.subtitles; current-index <=> root.subtitle; width: 220px; }
+                Rectangle { }
+            }
+            Field {
+                label: @tr("Folder");
+                LineEdit { text <=> root.folder; placeholder-text: @tr("Sorted by file type"); horizontal-stretch: 1; }
+                Button { text: @tr("Browse"); clicked => { root.browse(); } }
+            }
+            if root.folder != "" && root.category != "": HorizontalLayout {
+                padding-left: 116px;
+                CheckBox { text: @tr("Use this folder for all files in {}", root.category); checked <=> root.keep-folder; }
+            }
+            Field {
+                label: @tr("Queue");
+                ComboBox { model: root.queues; current-index <=> root.queue; horizontal-stretch: 1; }
+                CheckBox { text: @tr("More options"); checked <=> root.more; }
+            }
+            if root.more: VerticalLayout {
+                spacing: 12px;
+                Field {
+                    label: @tr("Connections");
+                    SpinBox { enabled: !root.torrent; minimum: 1; maximum: 64; value <=> root.connections; width: 110px; }
+                    Label { text: @tr("Limit, KB/s"); color: Theme.muted; }
+                    SpinBox { minimum: 0; maximum: 10000000; step-size: 100; value <=> root.limit; width: 130px; }
+                    Rectangle { }
+                }
+                if !root.torrent: Field {
+                    label: @tr("Sign in");
+                    LineEdit { text <=> root.user; placeholder-text: @tr("User name"); }
+                    LineEdit { text <=> root.password; placeholder-text: @tr("Password"); input-type: InputType.password; }
+                }
+                if !root.torrent && root.user != "": HorizontalLayout {
+                    padding-left: 116px;
+                    CheckBox { text: @tr("Remember this sign-in for the site"); checked <=> root.remember; }
+                }
+                if !root.torrent: Field { label: @tr("Referrer"); LineEdit { text <=> root.referrer; placeholder-text: @tr("Page the link is on"); } }
+                if !root.many && !root.torrent && !root.zip: Field { label: @tr("Checksum"); LineEdit { text <=> root.checksum; placeholder-text: @tr("MD5, SHA-1, SHA-256 or SHA-512"); } }
+                if !root.many && !root.torrent: Field {
+                    label: @tr("Mirrors");
+                    TextEdit { text <=> root.mirrors; height: 58px; wrap: char-wrap; placeholder-text: @tr("Other addresses of the same file, one per line"); }
+                }
+            }
+            if root.torrent: Hint { text: @tr("While it downloads, the parts you have are also sent to others. Settings has a limit for that."); }
+            if root.error != "": Text { text: root.error; color: Theme.bad; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                Rectangle { }
+                Button { text: @tr("Cancel"); clicked => { root.cancel(); } }
+                Button { text: @tr("Add to queue"); clicked => { root.submit(false); } }
+                Button { text: @tr("Download now"); primary: true; clicked => { root.submit(true); } }
+            }
+        }
+    }
+}
+
+export struct CategoryRow {
+    name: string,
+    extensions: string,
+    folder: string,
+}
+
+export component SettingsWindow inherits AppWindow {
+    title: @tr("Settings");
+    min-width: 640px;
+    preferred-width: 680px;
+    min-height: 640px;
+    preferred-height: 680px;
+
+    in-out property <string> folder;
+    in-out property <bool> sort-files;
+    in-out property <int> theme;
+    in-out property <int> language;
+    in-out property <bool> confirm;
+    in-out property <bool> notify;
+    in-out property <bool> keep-awake;
+    // Sites with a remembered password.
+    in property <string> sign-ins;
+    callback forget-sign-ins;
+    in-out property <bool> watch-clipboard;
+    in-out property <bool> start-early;
+    in-out property <bool> show-progress;
+    in-out property <bool> show-finished;
+    in-out property <bool> autostart;
+    in-out property <bool> close-to-tray;
+    in-out property <string> command;
+    in-out property <int> connections;
+    in-out property <int> limit;
+    in-out property <bool> quota-on;
+    in-out property <int> quota-mb;
+    in-out property <int> quota-hours;
+    in-out property <int> proxy-mode;
+    in-out property <string> proxy-url;
+    in-out property <string> user-agent;
+    in-out property <bool> capture;
+    in-out property <int> capture-kb;
+    in-out property <string> always-types;
+    in-out property <string> ignored-types;
+    in-out property <string> ignored-sites;
+    in-out property <[CategoryRow]> categories;
+    in-out property <int> upload-limit;
+    in-out property <int> share;
+    in-out property <int> port;
+    in-out property <bool> open-port;
+    in-out property <bool> discover;
+    in property <bool> can-associate;
+    in property <string> extension-folder;
+    in property <string> version;
+    in property <string> error;
+
+    callback browse;
+    callback show-extension;
+    callback associate;
+    callback save;
+    callback cancel;
+
+    FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+            TabWidget {
+                Tab {
+                    title: @tr("General");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 14px;
+                        alignment: start;
+                        Field {
+                            label: @tr("Save files in");
+                            LineEdit { text <=> root.folder; horizontal-stretch: 1; }
+                            Button { text: @tr("Browse"); clicked => { root.browse(); } }
+                        }
+                        Field { label: @tr("Language"); ComboBox { model: [@tr("Same as system"), "English", "العربية"]; current-index <=> root.language; width: 200px; } Rectangle { } }
+                        Field { label: @tr("Appearance"); ComboBox { model: [@tr("Same as system"), @tr("Light"), @tr("Dark")]; current-index <=> root.theme; width: 200px; } Rectangle { } }
+                        CheckBox { text: @tr("Ask before each download from the browser"); checked <=> root.confirm; }
+                        CheckBox { text: @tr("Ask when I copy the link of a file or video"); checked <=> root.watch-clipboard; }
+                        CheckBox { text: @tr("Start downloading while I choose the name and folder"); checked <=> root.start-early; }
+                        CheckBox { text: @tr("Open a window with the progress of a download"); checked <=> root.show-progress; }
+                        CheckBox { text: @tr("Open a window when a download is finished"); checked <=> root.show-finished; }
+                        CheckBox { text: @tr("Show a notification when a download ends in the background"); checked <=> root.notify; }
+                        CheckBox { text: @tr("Keep running in the tray when the window is closed"); checked <=> root.close-to-tray; }
+                        CheckBox { text: @tr("Keep the computer awake while downloading"); checked <=> root.keep-awake; }
+                        CheckBox { text: @tr("Start with the computer"); checked <=> root.autostart; }
+                        VerticalLayout {
+                            spacing: 6px;
+                            Label { text: @tr("Run after each download, for example a virus scanner"); }
+                            LineEdit { text <=> root.command; placeholder-text: "\"C:\\Program Files\\Scanner\\scan.exe\" \"{file}\""; }
+                            Hint { text: @tr("Write {} where the program expects the downloaded file.", "{file}"); }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("Speed");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 14px;
+                        alignment: start;
+                        Field { label: @tr("Connections"); SpinBox { minimum: 1; maximum: 64; value <=> root.connections; width: 120px; } Rectangle { } }
+                        Hint { text: @tr("The most to use for one file. Fewer are used when more would not help or the server objects."); }
+                        Field { label: @tr("Speed limit"); SpinBox { minimum: 1; maximum: 10000000; step-size: 100; value <=> root.limit; width: 140px; } Label { text: @tr("KB/s, while the limit is switched on"); color: Theme.muted; } Rectangle { } }
+                        CheckBox { text: @tr("Stop when a data allowance is used up"); checked <=> root.quota-on; }
+                        Field {
+                            label: @tr("Allowance");
+                            SpinBox { enabled: root.quota-on; minimum: 1; maximum: 10000000; step-size: 100; value <=> root.quota-mb; width: 140px; }
+                            Label { text: @tr("MB every"); color: Theme.muted; }
+                            SpinBox { enabled: root.quota-on; minimum: 1; maximum: 744; value <=> root.quota-hours; width: 100px; }
+                            Label { text: @tr("hours"); color: Theme.muted; }
+                            Rectangle { }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("File types");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 12px;
+                        CheckBox { text: @tr("Sort files into folders by type"); checked <=> root.sort-files; }
+                        ScrollView {
+                            vertical-stretch: 1;
+                            VerticalLayout {
+                                padding-right: 14px;
+                                spacing: 8px;
+                                alignment: start;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    Hint { text: @tr("Name"); width: 120px; }
+                                    Hint { text: @tr("Extensions"); horizontal-stretch: 1; }
+                                    Hint { text: @tr("Folder"); width: 150px; }
+                                }
+                                for c in root.categories: HorizontalLayout {
+                                    spacing: 8px;
+                                    LineEdit { text <=> c.name; width: 120px; }
+                                    LineEdit { text <=> c.extensions; horizontal-stretch: 1; }
+                                    LineEdit { text <=> c.folder; width: 150px; }
+                                }
+                            }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("Browser");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 14px;
+                        alignment: start;
+                        CheckBox { text: @tr("Take over downloads from the browser"); checked <=> root.capture; }
+                        Field { label: @tr("Only above"); SpinBox { enabled: root.capture; minimum: 0; maximum: 10000000; step-size: 256; value <=> root.capture-kb; width: 140px; } Label { text: @tr("KB"); color: Theme.muted; } Rectangle { } }
+                        Field { label: @tr("Always types"); LineEdit { enabled: root.capture; text <=> root.always-types; placeholder-text: "zip exe mp3"; } }
+                        Field { label: @tr("Never types"); LineEdit { enabled: root.capture; text <=> root.ignored-types; placeholder-text: "pdf txt"; } }
+                        Field { label: @tr("Never sites"); LineEdit { enabled: root.capture; text <=> root.ignored-sites; placeholder-text: "example.com"; } }
+                        Section { text: @tr("Add the extension"); }
+                        Hint { text: @tr("Chrome and Edge: open the extensions page, switch on Developer mode, choose Load unpacked, and pick the folder below."); }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            LineEdit { text: root.extension-folder; read-only: true; horizontal-stretch: 1; }
+                            Button { text: @tr("Show folder"); clicked => { root.show-extension(); } }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("Torrents");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 14px;
+                        alignment: start;
+                        Field { label: @tr("Upload limit"); SpinBox { minimum: 0; maximum: 10000000; step-size: 100; value <=> root.upload-limit; width: 140px; } Label { text: @tr("KB/s, 0 for no limit"); color: Theme.muted; } Rectangle { } }
+                        Hint { text: @tr("Torrents come from other people, not from a server. While one downloads, the parts you have are sent to others. Very low limits can also slow down your own download."); }
+                        Field {
+                            label: @tr("When finished");
+                            ComboBox { model: [@tr("Stop sharing"), @tr("Share until half its size was sent"), @tr("Share until its full size was sent"), @tr("Share until twice its size was sent")]; current-index <=> root.share; width: 290px; }
+                            Rectangle { }
+                        }
+                        CheckBox { text: @tr("Also look for people without a tracker (DHT and local network)"); checked <=> root.discover; }
+                        CheckBox { text: @tr("Let others connect through the router (UPnP)"); checked <=> root.open-port; }
+                        Field { label: @tr("Port"); SpinBox { minimum: 1024; maximum: 65535; value <=> root.port; width: 140px; } Rectangle { } }
+                        if root.can-associate: HorizontalLayout {
+                            spacing: 12px;
+                            Button { text: @tr("Open magnet links with Minzal"); clicked => { root.associate(); } }
+                            Hint { text: @tr("Windows then asks which app to use."); vertical-alignment: center; }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("Network");
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 14px;
+                        alignment: start;
+                        Field { label: @tr("Proxy"); ComboBox { model: [@tr("Same as system"), @tr("None"), @tr("This one:")]; current-index <=> root.proxy-mode; width: 200px; } Rectangle { } }
+                        Field { label: @tr("Address"); LineEdit { enabled: root.proxy-mode == 2; text <=> root.proxy-url; placeholder-text: "socks5h://user:password@host:1080"; } }
+                        Hint { text: @tr("http, https, socks4 and socks5 proxies work. Torrents need socks5."); }
+                        Field { label: @tr("Identify as"); LineEdit { text <=> root.user-agent; placeholder-text: "Minzal/" + root.version; } }
+                        if root.sign-ins != "": Field {
+                            label: @tr("Sign-ins");
+                            Label { text: root.sign-ins; horizontal-stretch: 1; overflow: elide; }
+                            Button { text: @tr("Forget all"); clicked => { root.forget-sign-ins(); } }
+                        }
+                    }
+                }
+                Tab {
+                    title: @tr("About");
+                    VerticalLayout {
+                        padding: 24px;
+                        spacing: 12px;
+                        alignment: center;
+                        HorizontalLayout { alignment: center; Image { source: @image-url("icons/app.svg"); width: 72px; height: 72px; } }
+                        HorizontalLayout { alignment: center; Image {
+                            source: Theme.rtl
+                                ? (Theme.dark ? @image-url("icons/name-ar-dark.svg") : @image-url("icons/name-ar-light.svg"))
+                                : (Theme.dark ? @image-url("icons/name-en-dark.svg") : @image-url("icons/name-en-light.svg"));
+                            accessible-label: "Minzal";
+                            height: 44px;
+                        } }
+                        Text { text: @tr("Download manager for Windows"); color: Theme.text; horizontal-alignment: center; }
+                        Text { text: @tr("Version {}", root.version); color: Theme.muted; horizontal-alignment: center; }
+                        HorizontalLayout { alignment: center; AboutSlint { preferred-width: 200px; } }
+                    }
+                }
+            }
+            if root.error != "": Text { text: root.error; color: Theme.bad; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                Rectangle { }
+                Button { text: @tr("Cancel"); clicked => { root.cancel(); } }
+                Button { text: @tr("Save"); primary: true; clicked => { root.save(); } }
+            }
+        }
+    }
+}
+
+export component QueueWindow inherits AppWindow {
+    title: is-new ? @tr("New queue") : @tr("Queue settings");
+    min-width: 460px;
+
+    in property <bool> is-new;
+    in property <bool> can-delete;
+    in-out property <string> name;
+    in-out property <int> max-active: 4;
+    in-out property <bool> scheduled;
+    in-out property <string> from-time: "02:00";
+    in-out property <string> to-time: "";
+    in-out property <[bool]> days;
+    in-out property <int> after;
+    in property <string> error;
+    callback save;
+    callback delete;
+    callback cancel;
+    forward-focus: name-edit;
+
+    FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 14px;
+            alignment: start;
+            Field { label: @tr("Name"); name-edit := LineEdit { text <=> root.name; } }
+            Field { label: @tr("At once"); SpinBox { minimum: 1; maximum: 32; value <=> root.max-active; width: 110px; } Label { text: @tr("downloads"); color: Theme.muted; } Rectangle { } }
+            CheckBox { text: @tr("Run on a schedule"); checked <=> root.scheduled; }
+            if root.scheduled: VerticalLayout {
+                spacing: 14px;
+                Field {
+                    label: @tr("From");
+                    LineEdit { text <=> root.from-time; placeholder-text: "02:00"; width: 80px; }
+                    Label { text: @tr("to"); color: Theme.muted; }
+                    LineEdit { text <=> root.to-time; placeholder-text: @tr("done"); width: 80px; }
+                    Rectangle { }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    for d[i] in root.days: CheckBox {
+                        text: [@tr("Mon"), @tr("Tue"), @tr("Wed"), @tr("Thu"), @tr("Fri"), @tr("Sat"), @tr("Sun")][i];
+                        checked <=> d;
+                    }
+                }
+            }
+            Field {
+                label: @tr("When finished");
+                ComboBox { model: [@tr("Do nothing"), @tr("Close Minzal"), @tr("Sleep"), @tr("Shut down")]; current-index <=> root.after; }
+            }
+            if root.error != "": Text { text: root.error; color: Theme.bad; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                if root.can-delete: Button { text: @tr("Delete queue"); clicked => { root.delete(); } }
+                Rectangle { }
+                Button { text: @tr("Cancel"); clicked => { root.cancel(); } }
+                Button { text: @tr("Save"); primary: true; clicked => { root.save(); } }
+            }
+        }
+    }
+}
+
+export component GrabberWindow inherits AppWindow {
+    title: @tr("Grab a site");
+    min-width: 620px;
+    min-height: 460px;
+    preferred-height: 520px;
+
+    in-out property <string> address;
+    in-out property <string> types;
+    in-out property <int> depth: 1;
+    in-out property <bool> same-host: true;
+    in-out property <[Pick]> found;
+    in property <bool> busy;
+    in property <string> status;
+    callback go;
+    callback stop;
+    callback select-all(bool);
+    callback add;
+    callback cancel;
+    forward-focus: address-edit;
+
+    FocusScope {
+        capture-key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+            Field { label: @tr("Start page"); address-edit := LineEdit { text <=> root.address; placeholder-text: "https://example.com/files/"; accepted => { root.go(); } } }
+            Field { label: @tr("File types"); LineEdit { text <=> root.types; placeholder-text: @tr("All, or for example: zip pdf"); } }
+            Field {
+                label: @tr("Follow links");
+                SpinBox { minimum: 0; maximum: 5; value <=> root.depth; width: 100px; }
+                Label { text: @tr("levels deep"); color: Theme.muted; }
+                CheckBox { text: @tr("Stay on this site"); checked <=> root.same-host; }
+                Rectangle { }
+                Button { text: root.busy ? @tr("Stop") : @tr("Search"); primary: !root.busy; clicked => { if (root.busy) { root.stop(); } else { root.go(); } } }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                border-width: 1px;
+                border-color: Theme.line;
+                border-radius: Theme.radius;
+                background: Theme.panel;
+                ListView {
+                    for p in root.found: HorizontalLayout {
+                        height: 28px;
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 10px;
+                        CheckBox { text: p.name; checked <=> p.checked; horizontal-stretch: 1; }
+                        Text { text: p.detail; color: Theme.muted; font-size: Theme.small; vertical-alignment: center; overflow: elide; max-width: 260px; }
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Label { text: root.status; color: Theme.muted; horizontal-stretch: 1; overflow: elide; }
+                Button { text: @tr("None"); enabled: root.found.length > 0; clicked => { root.select-all(false); } }
+                Button { text: @tr("All"); enabled: root.found.length > 0; clicked => { root.select-all(true); } }
+                Button { text: @tr("Add checked"); primary: true; enabled: root.found.length > 0; clicked => { root.add(); } }
+            }
+        }
+    }
+}
+
+export component PromptWindow inherits AppWindow {
+    width: 460px;
+    in property <string> question;
+    in property <string> message;
+    in property <bool> has-input;
+    in-out property <string> input;
+    // Set once the window is there. Puts the cursor in the field, and marks
+    // the first part of its text.
+    in property <bool> is-ready;
+    in property <int> marked;
+    in property <string> yes;
+    in property <string> no: @tr("Cancel");
+    callback submit;
+    callback cancel;
+    title: question;
+    heading: @tr("Minzal");
+    forward-focus: scope;
+    scope := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            if (e.text == Key.Return) { root.submit(); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 14px;
+            Section { text: root.question; wrap: word-wrap; }
+            if root.message != "": Text { text: root.message; color: Theme.muted; wrap: word-wrap; }
+            if root.has-input: LineEdit {
+                text <=> root.input;
+                accepted => { root.submit(); }
+                property <bool> is-ready: root.is-ready;
+                changed is-ready => { self.focus(); self.set-selection-offsets(0, root.marked); }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Rectangle { }
+                Button { text: root.no; clicked => { root.cancel(); } }
+                Button { text: root.yes; primary: true; clicked => { root.submit(); } }
+            }
+        }
+    }
+}

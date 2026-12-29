@@ -1,0 +1,1615 @@
+# The Arabic texts of Minzal. The numbers are 0-9 and names stay in Latin letters.
+# Entries marked "core" come from the core, which writes them in English. The
+# marks for the direction of the text are added when the app is built.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Add videos"
+msgstr "إضافة مقاطع فيديو"
+
+msgid "Add a torrent"
+msgstr "إضافة تورنت"
+
+msgid "Add a download"
+msgstr "إضافة تنزيل"
+
+msgid "Paste one or more links: files, magnet links, or pages with a video"
+msgstr "ألصق رابطًا أو أكثر: ملفات أو روابط magnet أو صفحات فيها فيديو"
+
+msgid "Find, such as mp4"
+msgstr "بحث، مثل mp4"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Look inside"
+msgstr "عرض المحتوى"
+
+msgid "Find a video on it"
+msgstr "البحث عن فيديو فيها"
+
+msgid "Open a file"
+msgstr "فتح ملف"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Show in folder"
+msgstr "عرض في المجلد"
+
+msgid "Go on with it"
+msgstr "متابعة تنزيله"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "From the server"
+msgstr "من الخادم"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Subtitles"
+msgstr "الترجمة"
+
+msgid "Folder"
+msgstr "المجلد"
+
+msgid "Sorted by file type"
+msgstr "حسب نوع الملف"
+
+msgid "Browse"
+msgstr "استعراض"
+
+msgid "Use this folder for all files in {}"
+msgstr "استخدام هذا المجلد لكل ملفات {}"
+
+msgid "Queue"
+msgstr "قائمة الانتظار"
+
+msgid "More options"
+msgstr "خيارات أكثر"
+
+msgid "Connections"
+msgstr "الاتصالات"
+
+msgid "Limit, KB/s"
+msgstr "الحد، ك.ب/ث"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "User name"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Remember this sign-in for the site"
+msgstr "تذكّر بيانات الدخول لهذا الموقع"
+
+msgid "Referrer"
+msgstr "الصفحة المصدر"
+
+msgid "Page the link is on"
+msgstr "الصفحة التي فيها الرابط"
+
+msgid "Checksum"
+msgstr "رمز التحقق"
+
+msgid "MD5, SHA-1, SHA-256 or SHA-512"
+msgstr "MD5 أو SHA-1 أو SHA-256 أو SHA-512"
+
+msgid "Mirrors"
+msgstr "روابط بديلة"
+
+msgid "Other addresses of the same file, one per line"
+msgstr "عناوين أخرى للملف نفسه، كل عنوان في سطر"
+
+msgid "While it downloads, the parts you have are also sent to others. Settings has a limit for that."
+msgstr "أثناء التنزيل تُرسل الأجزاء التي لديك إلى الآخرين أيضًا. يمكنك تحديد سرعة ذلك في الإعدادات."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Add to queue"
+msgstr "إضافة إلى القائمة"
+
+msgid "Download now"
+msgstr "تنزيل الآن"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Save files in"
+msgstr "حفظ الملفات في"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Same as system"
+msgstr "مثل النظام"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "Ask before each download from the browser"
+msgstr "السؤال قبل كل تنزيل من المتصفح"
+
+msgid "Ask when I copy the link of a file or video"
+msgstr "السؤال عند نسخ رابط ملف أو فيديو"
+
+msgid "Start downloading while I choose the name and folder"
+msgstr "بدء التنزيل أثناء اختيار الاسم والمجلد"
+
+msgid "Open a window with the progress of a download"
+msgstr "فتح نافذة تعرض تقدم التنزيل"
+
+msgid "Open a window when a download is finished"
+msgstr "فتح نافذة عند اكتمال التنزيل"
+
+msgid "Show a notification when a download ends in the background"
+msgstr "إظهار إشعار عند انتهاء تنزيل في الخلفية"
+
+msgid "Keep running in the tray when the window is closed"
+msgstr "مواصلة العمل بجانب الساعة عند إغلاق النافذة"
+
+msgid "Keep the computer awake while downloading"
+msgstr "إبقاء الكمبيوتر مستيقظًا أثناء التنزيل"
+
+msgid "Start with the computer"
+msgstr "التشغيل مع بدء الكمبيوتر"
+
+msgid "Run after each download, for example a virus scanner"
+msgstr "تشغيل برنامج بعد كل تنزيل، مثل برنامج فحص الفيروسات"
+
+msgid "Write {} where the program expects the downloaded file."
+msgstr "اكتب {} في الموضع الذي يتوقع فيه البرنامج الملف المنزّل."
+
+msgid "Speed"
+msgstr "السرعة"
+
+msgid "The most to use for one file. Fewer are used when more would not help or the server objects."
+msgstr "أقصى عدد للملف الواحد. يُستخدم عدد أقل عندما لا تفيد الزيادة أو يرفضها الخادم."
+
+msgid "Speed limit"
+msgstr "حد السرعة"
+
+msgid "KB/s, while the limit is switched on"
+msgstr "ك.ب/ث، عند تشغيل الحد"
+
+msgid "Stop when a data allowance is used up"
+msgstr "التوقف عند استهلاك حد معين من البيانات"
+
+msgid "Allowance"
+msgstr "حد البيانات"
+
+msgid "MB every"
+msgstr "م.ب كل"
+
+msgid "hours"
+msgstr "ساعة"
+
+msgid "File types"
+msgstr "أنواع الملفات"
+
+msgid "Sort files into folders by type"
+msgstr "ترتيب الملفات في مجلدات حسب النوع"
+
+msgid "Extensions"
+msgstr "الامتدادات"
+
+msgid "Browser"
+msgstr "المتصفح"
+
+msgid "Take over downloads from the browser"
+msgstr "تولّي التنزيلات بدلًا من المتصفح"
+
+msgid "Only above"
+msgstr "الأكبر من فقط"
+
+msgid "KB"
+msgstr "ك.ب"
+
+msgid "Always types"
+msgstr "أنواع دائمًا"
+
+msgid "Never types"
+msgstr "أنواع مستثناة"
+
+msgid "Never sites"
+msgstr "مواقع مستثناة"
+
+msgid "Add the extension"
+msgstr "تثبيت الإضافة"
+
+msgid "Chrome and Edge: open the extensions page, switch on Developer mode, choose Load unpacked, and pick the folder below."
+msgstr "في Chrome وEdge: افتح صفحة الإضافات، وشغّل وضع المطوّر، ثم اختر \"تحميل إضافة غير مضغوطة\" وحدّد المجلد أدناه."
+
+msgid "Show folder"
+msgstr "عرض المجلد"
+
+msgid "Torrents"
+msgstr "التورنت"
+
+msgid "Upload limit"
+msgstr "حد الرفع"
+
+msgid "KB/s, 0 for no limit"
+msgstr "ك.ب/ث، و0 بلا حد"
+
+msgid "Torrents come from other people, not from a server. While one downloads, the parts you have are sent to others. Very low limits can also slow down your own download."
+msgstr "ملفات التورنت تأتي من أشخاص آخرين لا من خادم. أثناء التنزيل تُرسل الأجزاء التي لديك إلى الآخرين. الحد المنخفض جدًا قد يبطئ تنزيلك أيضًا."
+
+msgid "When finished"
+msgstr "عند الاكتمال"
+
+msgid "Stop sharing"
+msgstr "إيقاف المشاركة"
+
+msgid "Share until half its size was sent"
+msgstr "المشاركة حتى إرسال نصف حجمه"
+
+msgid "Share until its full size was sent"
+msgstr "المشاركة حتى إرسال حجمه كاملًا"
+
+msgid "Share until twice its size was sent"
+msgstr "المشاركة حتى إرسال ضعف حجمه"
+
+msgid "Also look for people without a tracker (DHT and local network)"
+msgstr "البحث عن أشخاص دون متتبع أيضًا (DHT والشبكة المحلية)"
+
+msgid "Let others connect through the router (UPnP)"
+msgstr "السماح للآخرين بالاتصال عبر الراوتر (UPnP)"
+
+msgid "Port"
+msgstr "المنفذ"
+
+msgid "Open magnet links with Minzal"
+msgstr "فتح روابط magnet بواسطة منزال"
+
+msgid "Windows then asks which app to use."
+msgstr "سيسألك Windows بعدها عن التطبيق المطلوب."
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Proxy"
+msgstr "الوكيل"
+
+msgid "This one:"
+msgstr "هذا الوكيل:"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "http, https, socks4 and socks5 proxies work. Torrents need socks5."
+msgstr "يعمل الوكيل من نوع http وhttps وsocks4 وsocks5. يحتاج التورنت إلى socks5."
+
+msgid "Identify as"
+msgstr "التعريف باسم"
+
+msgid "Sign-ins"
+msgstr "بيانات الدخول"
+
+msgid "Forget all"
+msgstr "نسيان الكل"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "New queue"
+msgstr "قائمة انتظار جديدة"
+
+msgid "Queue settings"
+msgstr "إعدادات قائمة الانتظار"
+
+msgid "At once"
+msgstr "في الوقت نفسه"
+
+msgid "downloads"
+msgstr "تنزيلات"
+
+msgid "Run on a schedule"
+msgstr "العمل حسب جدول"
+
+msgid "From"
+msgstr "من"
+
+msgid "to"
+msgstr "إلى"
+
+msgid "done"
+msgstr "الانتهاء"
+
+msgid "Mon"
+msgstr "الاثنين"
+
+msgid "Tue"
+msgstr "الثلاثاء"
+
+msgid "Wed"
+msgstr "الأربعاء"
+
+msgid "Thu"
+msgstr "الخميس"
+
+msgid "Fri"
+msgstr "الجمعة"
+
+msgid "Sat"
+msgstr "السبت"
+
+msgid "Sun"
+msgstr "الأحد"
+
+msgid "Do nothing"
+msgstr "عدم فعل شيء"
+
+msgid "Close Minzal"
+msgstr "إغلاق منزال"
+
+msgid "Sleep"
+msgstr "وضع السكون"
+
+msgid "Shut down"
+msgstr "إيقاف تشغيل الكمبيوتر"
+
+msgid "Delete queue"
+msgstr "حذف القائمة"
+
+msgid "Grab a site"
+msgstr "جلب ملفات موقع"
+
+msgid "Start page"
+msgstr "صفحة البداية"
+
+msgid "All, or for example: zip pdf"
+msgstr "الكل، أو مثلًا: zip pdf"
+
+msgid "Follow links"
+msgstr "تتبّع الروابط"
+
+msgid "levels deep"
+msgstr "مستويات"
+
+msgid "Stay on this site"
+msgstr "البقاء في هذا الموقع"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Add checked"
+msgstr "إضافة المحدد"
+
+msgid "Sort by {}"
+msgstr "ترتيب حسب {}"
+
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+msgid "Move to another folder"
+msgstr "نقل إلى مجلد آخر"
+
+msgid "Unpack"
+msgstr "فك الضغط"
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Download again"
+msgstr "إعادة التنزيل"
+
+msgid "Share with others"
+msgstr "مشاركة مع الآخرين"
+
+msgid "Open the page it came from"
+msgstr "فتح الصفحة المصدر"
+
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+msgid "Replace link"
+msgstr "استبدال الرابط"
+
+msgid "Limit its speed"
+msgstr "تحديد سرعته"
+
+msgid "No limit"
+msgstr "بلا حد"
+
+msgid "500 KB/s"
+msgstr "500 ك.ب/ث"
+
+msgid "1 MB/s"
+msgstr "1 م.ب/ث"
+
+msgid "5 MB/s"
+msgstr "5 م.ب/ث"
+
+msgid "Another limit"
+msgstr "حد آخر"
+
+msgid "Earlier"
+msgstr "تقديم"
+
+msgid "Later"
+msgstr "تأخير"
+
+msgid "Move to {}"
+msgstr "نقل إلى {}"
+
+msgid "Remove from list"
+msgstr "إزالة من القائمة"
+
+msgid "Remove and delete file"
+msgstr "إزالة وحذف الملف"
+
+msgid "Remove all finished from list"
+msgstr "إزالة كل المكتملة من القائمة"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Start all"
+msgstr "بدء الكل"
+
+msgid "Pause all"
+msgstr "إيقاف الكل"
+
+msgid "Limit speed"
+msgstr "تحديد السرعة"
+
+msgid "Start queue"
+msgstr "تشغيل القائمة"
+
+msgid "Stop queue"
+msgstr "إيقاف القائمة"
+
+msgid "{} (stopped)"
+msgstr "{} (متوقفة)"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Dismiss"
+msgstr "إخفاء"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Time left"
+msgstr "المتبقي"
+
+msgid "Added"
+msgstr "أضيف"
+
+msgid "Nothing here"
+msgstr "لا شيء هنا"
+
+msgid "Copy a link, then press Add"
+msgstr "انسخ رابطًا ثم اضغط إضافة"
+
+msgid "Files, magnet links, and videos from YouTube, TikTok, Instagram, X and many other sites."
+msgstr "ملفات وروابط magnet ومقاطع فيديو من YouTube وTikTok وInstagram وX ومواقع أخرى كثيرة."
+
+msgid "{}, {}"
+msgstr "{}، {}"
+
+msgid "Open Minzal"
+msgstr "فتح منزال"
+
+msgid "Notify in the background"
+msgstr "إشعارات في الخلفية"
+
+msgid "Quit"
+msgstr "إنهاء"
+
+msgid "ltr"
+msgstr "rtl"
+
+msgid "Download finished"
+msgstr "اكتمل التنزيل"
+
+msgid "Download failed"
+msgstr "فشل التنزيل"
+
+msgid "Download paused"
+msgstr "التنزيل متوقف مؤقتًا"
+
+msgid "Downloading"
+msgstr "جارٍ التنزيل"
+
+msgid "{} of {} downloads finished, {} failed"
+msgstr "اكتمل {} من {} من التنزيلات، وفشل {}"
+
+msgid "{} of {} downloads finished"
+msgstr "اكتمل {} من {} من التنزيلات"
+
+msgid "Drag the file to where you need it: a folder, a chat or an e-mail."
+msgstr "اسحب الملف إلى حيث تحتاجه: مجلد أو محادثة أو رسالة بريد."
+
+msgid "{} left"
+msgstr "المتبقي {}"
+
+msgid "{}, {}, {} left"
+msgstr "{}، {}، المتبقي {}"
+
+msgid "Resume"
+msgstr "استئناف"
+
+msgid "All files"
+msgstr "كل الملفات"
+
+msgid "Show this when finished"
+msgstr "إظهار هذه النافذة عند الاكتمال"
+
+msgid "Show this while downloading"
+msgstr "إظهار هذه النافذة أثناء التنزيل"
+
+msgid "Unpacking"
+msgstr "جارٍ فك الضغط"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Hide"
+msgstr "إخفاء"
+
+msgid "Get a new link"
+msgstr "الحصول على رابط جديد"
+
+msgid "Try again"
+msgstr "إعادة المحاولة"
+
+msgid "Minimize"
+msgstr "تصغير"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Maximize"
+msgstr "تكبير"
+
+msgid "Best"
+msgstr "الأفضل"
+
+msgid "Only the sound"
+msgstr "الصوت فقط"
+
+msgid "This does not contain a link that can be downloaded"
+msgstr "لا يوجد هنا رابط يمكن تنزيله"
+
+msgid "Asking other people what is in this torrent"
+msgstr "جارٍ سؤال الآخرين عن محتوى هذا التورنت"
+
+msgid "Asking the server"
+msgstr "جارٍ سؤال الخادم"
+
+msgid "Choose files to get only those. Otherwise you get the whole ZIP, {}"
+msgstr "اختر ملفات لتنزيلها وحدها، وإلا فسيُنزّل ملف ZIP كاملًا، {}"
+
+msgid "{} of {} files, {}, and they will be unpacked"
+msgstr "{} من {} من الملفات، {}، وسيُفك ضغطها"
+
+msgid "{} of {} files, {}"
+msgstr "{} من {} من الملفات، {}"
+
+msgid "Looking for a video"
+msgstr "جارٍ البحث عن فيديو"
+
+msgid "Reading the list of files"
+msgstr "جارٍ قراءة قائمة الملفات"
+
+msgid "You have this file since {}"
+msgstr "لديك هذا الملف منذ {}"
+
+msgid "This is in the list already, {}% done"
+msgstr "هذا موجود في القائمة، اكتمل منه {}%"
+
+msgid "This is in the list already"
+msgstr "هذا موجود في القائمة"
+
+msgid "{}, {}% already downloaded"
+msgstr "{}، نُزّل منه {}%"
+
+msgid "size unknown"
+msgstr "الحجم غير معروف"
+
+msgid "{}, can be resumed"
+msgstr "{}، يمكن استئنافه"
+
+msgid "{}, cannot be resumed"
+msgstr "{}، لا يمكن استئنافه"
+
+msgid "Torrent, {}"
+msgstr "تورنت، {}"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Video, {}"
+msgstr "فيديو، {}"
+
+msgid "Choose at least one link"
+msgstr "اختر رابطًا واحدًا على الأقل"
+
+msgid "Paste a link that starts with http, https, ftp or magnet"
+msgstr "ألصق رابطًا يبدأ بـ http أو https أو ftp أو magnet"
+
+msgid "Choose at least one video"
+msgstr "اختر فيديو واحدًا على الأقل"
+
+msgid "Use this when a link has expired. What is already downloaded is kept."
+msgstr "استخدم هذا عند انتهاء صلاحية الرابط. يبقى ما نُزّل محفوظًا."
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Minzal is still running"
+msgstr "ما زال منزال يعمل"
+
+msgid "Downloads go on. Quit from the icon next to the clock."
+msgstr "التنزيلات مستمرة. للإنهاء استخدم الأيقونة بجانب الساعة."
+
+msgid "The computer will sleep"
+msgstr "سيدخل الكمبيوتر في وضع السكون"
+
+msgid "The computer will shut down"
+msgstr "سيتوقف الكمبيوتر عن العمل"
+
+msgid "All downloads in the queue have finished."
+msgstr "اكتملت كل التنزيلات في قائمة الانتظار."
+
+msgid "Do it now"
+msgstr "نفّذ الآن"
+
+msgid "Click the download on that page again. Minzal goes on where it stopped"
+msgstr "انقر على التنزيل في تلك الصفحة مرة أخرى. سيتابع منزال من حيث توقف"
+
+msgid "Pause {}?"
+msgstr "إيقاف {} مؤقتًا؟"
+
+msgid "The server cannot resume, so it would start from zero later. {} would be lost."
+msgstr "الخادم لا يدعم الاستئناف، لذا سيبدأ التنزيل من الصفر لاحقًا. ستفقد {}."
+
+msgid "{} is no longer in {}"
+msgstr "{} لم يعد موجودًا في {}"
+
+msgid "Remove {}?"
+msgstr "إزالة {}؟"
+
+msgid "Removed {}"
+msgstr "تمت إزالة {}"
+
+msgid "The downloaded files go to the Recycle Bin."
+msgstr "ستُنقل الملفات المنزّلة إلى سلة المحذوفات."
+
+msgid "The downloaded files will be deleted from the disk."
+msgstr "ستُحذف الملفات المنزّلة من القرص."
+
+msgid "In KB per second. 1024 is 1 MB per second, and 0 is no limit."
+msgstr "بالكيلوبايت في الثانية. 1024 تعني 1 ميغابايت في الثانية، و0 بلا حد."
+
+msgid "Limit"
+msgstr "تحديد"
+
+msgid "{} active, {}"
+msgstr "النشطة: {}، {}"
+
+msgid "{} downloading, {} waiting"
+msgstr "قيد التنزيل: {}، في الانتظار: {}"
+
+msgid "{}, {} sharing"
+msgstr "{}، قيد المشاركة: {}"
+
+msgid "{} today, {} in 30 days"
+msgstr "{} اليوم، {} خلال 30 يومًا"
+
+msgid "{} sent"
+msgstr "أُرسل {}"
+
+msgid "{}, {} sent"
+msgstr "{}، أُرسل {}"
+
+msgid "{} at most"
+msgstr "بحد أقصى {}"
+
+msgid "Torrents and lists of links"
+msgstr "ملفات التورنت وقوائم الروابط"
+
+msgid "Choose a complete folder path for saving files"
+msgstr "اختر مسار مجلد كاملًا لحفظ الملفات"
+
+msgid "Give the queue a name"
+msgstr "اكتب اسمًا لقائمة الانتظار"
+
+msgid "Write the start time like 02:00"
+msgstr "اكتب وقت البدء مثل 02:00"
+
+msgid "Write the end time like 07:30, or leave it empty"
+msgstr "اكتب وقت الانتهاء مثل 07:30، أو اتركه فارغًا"
+
+msgid "Choose at least one day"
+msgstr "اختر يومًا واحدًا على الأقل"
+
+msgid "Searching"
+msgstr "جارٍ البحث"
+
+msgid "{}/s"
+msgstr "{}/ث"
+
+msgid "{} s"
+msgstr "{} ث"
+
+msgid "{} min {} s"
+msgstr "{} د {} ث"
+
+msgid "{} h {} min"
+msgstr "{} س {} د"
+
+msgid "{} d {} h"
+msgstr "{} ي {} س"
+
+msgid "a long time"
+msgstr "وقت طويل"
+
+msgid "{} {}"
+msgstr "{} {}"
+
+msgid "{} on average, {}"
+msgstr "المتوسط {}، خلال {}"
+
+msgid "All downloads"
+msgstr "كل التنزيلات"
+
+msgid "Unfinished"
+msgstr "غير المكتملة"
+
+msgid "Finished"
+msgstr "المكتملة"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Reconnecting"
+msgstr "إعادة الاتصال"
+
+msgid "Waiting"
+msgstr "في الانتظار"
+
+msgid "Checking"
+msgstr "جارٍ الفحص"
+
+msgid "Finishing"
+msgstr "جارٍ الإنهاء"
+
+msgid "Connecting"
+msgstr "جارٍ الاتصال"
+
+msgid "Paused {}%"
+msgstr "متوقف {}%"
+
+msgid "Sharing"
+msgstr "قيد المشاركة"
+
+msgid "Done"
+msgstr "مكتمل"
+
+msgid "Waiting for its turn in the queue"
+msgstr "ينتظر دوره في القائمة"
+
+msgid "Finished, and shared with others"
+msgstr "مكتمل، ويُشارك مع الآخرين"
+
+msgid "{} of {}"
+msgstr "{} من {}"
+
+msgid "Can be resumed"
+msgstr "يمكن استئنافه"
+
+msgid "Cannot be resumed"
+msgstr "لا يمكن استئنافه"
+
+msgid "{} from {}"
+msgstr "{} من {}"
+
+msgid "From {}"
+msgstr "من {}"
+
+msgid "The file is no longer in its folder"
+msgstr "الملف لم يعد موجودًا في مجلده"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Compressed"
+msgstr "المضغوطة"
+
+msgid "Programs"
+msgstr "البرامج"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Images"
+msgstr "الصور"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "January"
+msgstr "يناير"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "December"
+msgstr "ديسمبر"
+
+#. core
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+#. core
+msgid "The checksum should be MD5, SHA-1, SHA-256 or SHA-512 in hex"
+msgstr "يجب أن يكون رمز التحقق من نوع MD5 أو SHA-1 أو SHA-256 أو SHA-512 بالنظام الست عشري"
+
+#. core
+msgid "The folder has to be a full path, such as C:\\Downloads"
+msgstr "يجب كتابة مسار المجلد كاملًا، مثل C:\\Downloads"
+
+#. core
+msgid "This is not a web address"
+msgstr "هذا ليس عنوان ويب"
+
+#. core
+msgid "Getting yt-dlp, the program that finds the video. Only the first time"
+msgstr "جارٍ جلب yt-dlp، البرنامج الذي يعثر على الفيديو. في المرة الأولى فقط"
+
+#. core
+msgid "Main"
+msgstr "الرئيسية"
+
+#. core
+msgid "{} January"
+msgstr "{} يناير"
+
+#. core
+msgid "{} February"
+msgstr "{} فبراير"
+
+#. core
+msgid "{} March"
+msgstr "{} مارس"
+
+#. core
+msgid "{} April"
+msgstr "{} أبريل"
+
+#. core
+msgid "{} May"
+msgstr "{} مايو"
+
+#. core
+msgid "{} June"
+msgstr "{} يونيو"
+
+#. core
+msgid "{} July"
+msgstr "{} يوليو"
+
+#. core
+msgid "{} August"
+msgstr "{} أغسطس"
+
+#. core
+msgid "{} September"
+msgstr "{} سبتمبر"
+
+#. core
+msgid "{} October"
+msgstr "{} أكتوبر"
+
+#. core
+msgid "{} November"
+msgstr "{} نوفمبر"
+
+#. core
+msgid "{} December"
+msgstr "{} ديسمبر"
+
+#. core
+msgid "This would create more than {} downloads"
+msgstr "سينتج عن هذا أكثر من {} تنزيل"
+
+#. core
+msgid "[{}] counts backwards"
+msgstr "[{}] يعدّ إلى الخلف"
+
+#. core
+msgid "This file is too large for a list of links"
+msgstr "هذا الملف أكبر من أن يكون قائمة روابط"
+
+#. core
+msgid "There are no links in this file"
+msgstr "لا توجد روابط في هذا الملف"
+
+#. core
+msgid "it was made by a newer version of this app"
+msgstr "أنشأه إصدار أحدث من هذا التطبيق"
+
+#. core
+msgid "This ZIP has a password, so only all of it can be downloaded"
+msgstr "ملف ZIP هذا محمي بكلمة مرور، لذا يمكن تنزيله كاملًا فقط"
+
+#. core
+msgid "This ZIP is packed in a rare way, so only all of it can be downloaded"
+msgstr "ملف ZIP هذا مضغوط بطريقة نادرة، لذا يمكن تنزيله كاملًا فقط"
+
+#. core
+msgid "There are no files in this ZIP"
+msgstr "لا توجد ملفات في ZIP هذا"
+
+#. core
+msgid "The list of files in this ZIP cannot be read"
+msgstr "تتعذر قراءة قائمة الملفات في ZIP هذا"
+
+#. core
+msgid "{} is damaged in this ZIP"
+msgstr "الملف {} تالف في ZIP هذا"
+
+#. core
+msgid "The app closed the connection"
+msgstr "أغلق التطبيق الاتصال"
+
+#. core
+msgid "The download list could not be saved: {}"
+msgstr "تعذر حفظ قائمة التنزيلات: {}"
+
+#. core
+msgid "Torrents need a socks5 proxy, or none. The one in Settings is of another kind"
+msgstr "يحتاج التورنت إلى وكيل socks5 أو بلا وكيل. الوكيل المحدد في الإعدادات من نوع آخر"
+
+#. core
+msgid "This works for single files, not for torrents and files out of a ZIP"
+msgstr "يعمل هذا مع الملفات المفردة، لا مع التورنت والملفات المأخوذة من ZIP"
+
+#. core
+msgid "{} is not there any more"
+msgstr "{} لم يعد موجودًا"
+
+#. core
+msgid "Choose at least one file"
+msgstr "اختر ملفًا واحدًا على الأقل"
+
+#. core
+msgid "This torrent is already in the list"
+msgstr "هذا التورنت موجود في القائمة"
+
+#. core
+msgid "Pause the download first"
+msgstr "أوقف التنزيل مؤقتًا أولًا"
+
+#. core
+msgid "This link leads to something else. Add it as a new download"
+msgstr "هذا الرابط يؤدي إلى شيء آخر. أضفه كتنزيل جديد"
+
+#. core
+msgid "That queue no longer exists"
+msgstr "قائمة الانتظار هذه لم تعد موجودة"
+
+#. core
+msgid "At least one queue is needed"
+msgstr "يلزم وجود قائمة انتظار واحدة على الأقل"
+
+#. core
+msgid "Joining picture and sound"
+msgstr "جارٍ دمج الصورة والصوت"
+
+#. core
+msgid "Asking {} where the video is"
+msgstr "جارٍ سؤال {} عن مكان الفيديو"
+
+#. core
+msgid "This page has {} videos. Add it in the window to choose"
+msgstr "عدد مقاطع الفيديو في هذه الصفحة: {}. أضفها من النافذة لتختار منها"
+
+#. core
+msgid "There is no video on this page"
+msgstr "لا يوجد فيديو في هذه الصفحة"
+
+#. core
+msgid "Picture and sound could not be joined"
+msgstr "تعذر دمج الصورة والصوت"
+
+#. core
+msgid "Getting the subtitles"
+msgstr "جارٍ جلب الترجمة"
+
+#. core
+msgid "The video is saved, but the site refuses to give out these subtitles. Another language may work"
+msgstr "حُفظ الفيديو، لكن الموقع يرفض إعطاء هذه الترجمة. جرّب لغة أخرى"
+
+#. core
+msgid "The video is saved, but its subtitles could not be downloaded: {}"
+msgstr "حُفظ الفيديو، لكن تعذر تنزيل ترجمته: {}"
+
+#. core
+msgid "Looking for people who know what is in this torrent"
+msgstr "جارٍ البحث عن أشخاص يعرفون محتوى هذا التورنت"
+
+#. core
+msgid "The torrent's details are gone"
+msgstr "بيانات التورنت لم تعد موجودة"
+
+#. core
+msgid "The files are gone"
+msgstr "الملفات لم تعد موجودة"
+
+#. core
+msgid "{}. Trying again every few seconds"
+msgstr "{}. ستُعاد المحاولة كل بضع ثوانٍ"
+
+#. core
+msgid "{}. Trying again every minute"
+msgstr "{}. ستُعاد المحاولة كل دقيقة"
+
+#. core
+msgid "{}. Trying again"
+msgstr "{}. تُعاد المحاولة"
+
+#. core
+msgid "Your data limit is used up. Continues at {}"
+msgstr "نفد حد البيانات. يستأنف التنزيل الساعة {}"
+
+#. core
+msgid "Your data limit is used up. Continues on {} at {}"
+msgstr "نفد حد البيانات. يستأنف التنزيل في {} الساعة {}"
+
+#. core
+msgid "The queue {} is closed now and opens by its schedule"
+msgstr "قائمة الانتظار {} مغلقة الآن وتفتح حسب جدولها"
+
+#. core
+msgid "The queue {} is stopped"
+msgstr "قائمة الانتظار {} متوقفة"
+
+#. core
+msgid "Windows could not encrypt the sign-in, so it is not saved"
+msgstr "تعذر على Windows تشفير بيانات الدخول، لذا لم تُحفظ"
+
+#. core
+msgid "a web page instead of the file. The link may have expired, or the site wants you to sign in"
+msgstr "صفحة ويب بدلًا من الملف. ربما انتهت صلاحية الرابط أو يطلب الموقع تسجيل الدخول"
+
+#. core
+msgid "This is not a web address: {}"
+msgstr "هذا ليس عنوان ويب: {}"
+
+#. core
+msgid "Only http, https, ftp, ftps and magnet links can be downloaded"
+msgstr "يمكن تنزيل روابط http وhttps وftp وftps وmagnet فقط"
+
+#. core
+msgid "the site took too long to answer"
+msgstr "استغرق الموقع وقتًا طويلًا للرد"
+
+#. core
+msgid "yt-dlp could not be started: {}"
+msgstr "تعذر تشغيل yt-dlp: {}"
+
+#. core
+msgid "The site gave no answer"
+msgstr "لم يرد الموقع"
+
+#. core
+msgid "{} only shows this to people who are signed in. Sign in with your browser, open the page there and use the Minzal button"
+msgstr "{} يعرض هذا للمسجلين فقط. سجّل الدخول في متصفحك وافتح الصفحة فيه واستخدم زر منزال"
+
+#. core
+msgid "{} cannot be reached, or there is no internet"
+msgstr "تعذر الوصول إلى {} أو لا يوجد اتصال بالإنترنت"
+
+#. core
+msgid "This is not an archive that Minzal can unpack"
+msgstr "هذا ليس ملفًا مضغوطًا يستطيع منزال فكه"
+
+#. core
+msgid "This archive could not be unpacked. It may need a password or another program, such as 7-Zip"
+msgstr "تعذر فك ضغط هذا الملف. ربما يحتاج إلى كلمة مرور أو برنامج آخر مثل 7-Zip"
+
+#. core
+msgid "There is nothing in this archive, or it is damaged"
+msgstr "هذا الملف المضغوط فارغ أو تالف"
+
+#. core
+msgid "This archive is damaged: {}"
+msgstr "هذا الملف المضغوط تالف: {}"
+
+#. core
+msgid "This archive is damaged"
+msgstr "هذا الملف المضغوط تالف"
+
+#. core
+msgid "This archive needs a password. Open it to enter it"
+msgstr "هذا الملف المضغوط محمي بكلمة مرور. افتحه لإدخالها"
+
+#. core
+msgid "Not enough room: {} are needed"
+msgstr "لا توجد مساحة كافية: يلزم {}"
+
+#. core
+msgid "text instead of a video"
+msgstr "نص بدلًا من فيديو"
+
+#. core
+msgid "yt-dlp's answer was not understood: {}"
+msgstr "لم يُفهم رد yt-dlp: {}"
+
+#. core
+msgid "Live videos can be downloaded once they have ended"
+msgstr "يمكن تنزيل البث المباشر بعد انتهائه"
+
+#. core
+msgid "there are none in this language"
+msgstr "لا توجد ترجمة بهذه اللغة"
+
+#. core
+msgid "the site sent an empty file"
+msgstr "أرسل الموقع ملفًا فارغًا"
+
+#. core
+msgid "Videos from this site do not work on this system"
+msgstr "مقاطع الفيديو من هذا الموقع لا تعمل على هذا النظام"
+
+#. core
+msgid "Install ffmpeg to join the picture and the sound of this video"
+msgstr "ثبّت ffmpeg لدمج صورة هذا الفيديو وصوته"
+
+#. core
+msgid "The checksum of a program for videos is missing"
+msgstr "رمز التحقق لبرنامج الفيديو مفقود"
+
+#. core
+msgid "A downloaded program could not be unpacked: {}"
+msgstr "تعذر فك ضغط برنامج منزّل: {}"
+
+#. core
+msgid "This torrent file cannot be read: {}"
+msgstr "تتعذر قراءة ملف التورنت هذا: {}"
+
+#. core
+msgid "This magnet link cannot be used: {}"
+msgstr "لا يمكن استخدام رابط magnet هذا: {}"
+
+#. core
+msgid "it is not complete"
+msgstr "الرابط غير مكتمل"
+
+#. core
+msgid "it is for the newer BitTorrent v2 only, which is not supported"
+msgstr "هو لإصدار BitTorrent v2 الأحدث فقط، وهو غير مدعوم"
+
+#. core
+msgid "it does not name a torrent"
+msgstr "لا يحدد أي تورنت"
+
+#. core
+msgid "This file is too large to be a torrent file"
+msgstr "هذا الملف أكبر من أن يكون ملف تورنت"
+
+#. core
+msgid "Torrents could not be started: {}"
+msgstr "تعذر تشغيل التورنت: {}"
+
+#. core
+msgid "Nobody could be found who shares this torrent"
+msgstr "لم يُعثر على أحد يشارك هذا التورنت"
+
+#. core
+msgid "This torrent is already running"
+msgstr "هذا التورنت يعمل بالفعل"
+
+#. core
+msgid "The torrent could not be started: {}"
+msgstr "تعذر بدء التورنت: {}"
+
+#. core
+msgid "Looking for people who share this"
+msgstr "جارٍ البحث عن أشخاص يشاركون هذا"
+
+#. core
+msgid "Checking what is already here, {}%"
+msgstr "جارٍ فحص الموجود، {}%"
+
+#. core
+msgid "the torrent was stopped"
+msgstr "أُوقف التورنت"
+
+#. core
+msgid "{} is gone"
+msgstr "{} لم يعد موجودًا"
+
+#. core
+msgid "This link is not valid: {}"
+msgstr "هذا الرابط غير صالح: {}"
+
+#. core
+msgid "The site asks for a user name and password"
+msgstr "يطلب الموقع اسم مستخدم وكلمة مرور"
+
+#. core
+msgid "The server is busy and refused another connection"
+msgstr "الخادم مشغول ورفض اتصالًا آخر"
+
+#. core
+msgid "Connection problem: {}"
+msgstr "مشكلة في الاتصال: {}"
+
+#. core
+msgid "The server stopped sending data"
+msgstr "توقف الخادم عن إرسال البيانات"
+
+#. core
+msgid "The server sent something unexpected: {}"
+msgstr "أرسل الخادم شيئًا غير متوقع: {}"
+
+#. core
+msgid "The file changed on the server since this download began. Restart it to get the new version"
+msgstr "تغيّر الملف على الخادم منذ بدء التنزيل. أعد التنزيل للحصول على النسخة الجديدة"
+
+#. core
+msgid "This server cannot resume downloads"
+msgstr "هذا الخادم لا يدعم استئناف التنزيل"
+
+#. core
+msgid "Could not write to disk: {}"
+msgstr "تعذرت الكتابة على القرص: {}"
+
+#. core
+msgid "Not enough disk space: {} needed, {} free"
+msgstr "لا توجد مساحة كافية على القرص: يلزم {}، والمتاح {}"
+
+#. core
+msgid "The file does not match its checksum and may be damaged"
+msgstr "الملف لا يطابق رمز التحقق وقد يكون تالفًا"
+
+#. core
+msgid "This video is copy-protected and cannot be downloaded"
+msgstr "هذا الفيديو محمي من النسخ ولا يمكن تنزيله"
+
+#. core
+msgid "the address was not found, or there is no internet"
+msgstr "لم يُعثر على العنوان أو لا يوجد اتصال بالإنترنت"
+
+#. core
+msgid "the server cannot be reached"
+msgstr "تعذر الوصول إلى الخادم"
+
+#. core
+msgid "the connection broke off"
+msgstr "انقطع الاتصال"
+
+#. core
+msgid "the server does not answer"
+msgstr "الخادم لا يرد"
+
+#. core
+msgid "The server refused access (403). The link may have expired"
+msgstr "رفض الخادم الوصول (403). ربما انتهت صلاحية الرابط"
+
+#. core
+msgid "The file is no longer there ({})"
+msgstr "الملف لم يعد موجودًا هناك ({})"
+
+#. core
+msgid "The server has a problem ({})"
+msgstr "لدى الخادم مشكلة ({})"
+
+#. core
+msgid "The server answered with error {}"
+msgstr "رد الخادم بالخطأ {}"
+
+#. core
+msgid "no server name"
+msgstr "لا يوجد اسم خادم"
+
+#. core
+msgid "this is a folder, not a file"
+msgstr "هذا مجلد وليس ملفًا"
+
+#. core
+msgid "timed out"
+msgstr "انتهت المهلة"
+
+#. core
+msgid "FTP error {}"
+msgstr "خطأ FTP {}"
+
+#. core
+msgid "an empty playlist"
+msgstr "قائمة تشغيل فارغة"
+
+#. core
+msgid "a playlist that is far too large"
+msgstr "قائمة تشغيل كبيرة جدًا"
+
+#. core
+msgid "a playlist inside a playlist"
+msgstr "قائمة تشغيل داخل قائمة تشغيل"
+
+#. core
+msgid "a video piece that cannot be decrypted"
+msgstr "جزء من الفيديو لا يمكن فك تشفيره"
+
+#. core
+msgid "the connection closed too early"
+msgstr "أُغلق الاتصال قبل الأوان"
+
+#. core
+msgid "a video playlist with {}"
+msgstr "قائمة تشغيل فيديو فيها {}"
+
+#. core
+msgid "something that is not a video playlist"
+msgstr "شيء ليس قائمة تشغيل فيديو"
+
+#. core
+msgid "no content"
+msgstr "لا يوجد محتوى"
+
+#. core
+msgid "a live stream, which has no end to download"
+msgstr "بث مباشر لا نهاية له لتنزيله"
+
+#. core
+msgid "{} links are not supported"
+msgstr "روابط {} غير مدعومة"
+
+#. core
+msgid "a redirect to nowhere"
+msgstr "تحويل إلى لا شيء"
+
+#. core
+msgid "a redirect to something that is not a web address"
+msgstr "تحويل إلى ما ليس عنوان ويب"
+
+#. core
+msgid "too many redirects"
+msgstr "عدد كبير جدًا من التحويلات"
+
+#. core
+msgid "a part without a position"
+msgstr "جزء بلا موضع"
+
+#. core
+msgid "no address given"
+msgstr "لم يُحدد عنوان"
+
+#. core
+msgid "bytes are missing at the end"
+msgstr "توجد بيانات ناقصة في النهاية"
+
+#. core
+msgid "the writer stopped"
+msgstr "توقفت الكتابة"
+
+msgid "Add {n} download"
+msgid_plural "Add {n} downloads"
+msgstr[0] "إضافة تنزيلات"
+msgstr[1] "إضافة تنزيل واحد"
+msgstr[2] "إضافة تنزيلين"
+msgstr[3] "إضافة {n} تنزيلات"
+msgstr[4] "إضافة {n} تنزيلًا"
+msgstr[5] "إضافة {n} تنزيل"
+
+msgid "{n} download finished"
+msgid_plural "{n} downloads finished"
+msgstr[0] "لم يكتمل أي تنزيل"
+msgstr[1] "اكتمل تنزيل واحد"
+msgstr[2] "اكتمل تنزيلان"
+msgstr[3] "اكتملت {n} تنزيلات"
+msgstr[4] "اكتمل {n} تنزيلًا"
+msgstr[5] "اكتمل {n} تنزيل"
+
+msgid "Drag here to take the file"
+msgid_plural "Drag here to take all {n} files"
+msgstr[0] "اسحب من هنا"
+msgstr[1] "اسحب من هنا لأخذ الملف"
+msgstr[2] "اسحب من هنا لأخذ الملفين"
+msgstr[3] "اسحب من هنا لأخذ {n} ملفات"
+msgstr[4] "اسحب من هنا لأخذ {n} ملفًا"
+msgstr[5] "اسحب من هنا لأخذ {n} ملف"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "لا روابط"
+msgstr[1] "رابط واحد"
+msgstr[2] "رابطان"
+msgstr[3] "{n} روابط"
+msgstr[4] "{n} رابطًا"
+msgstr[5] "{n} رابط"
+
+msgid "Torrent with {n} file, {}"
+msgid_plural "Torrent with {n} files, {}"
+msgstr[0] "تورنت فيه ملفات، {}"
+msgstr[1] "تورنت فيه ملف واحد، {}"
+msgstr[2] "تورنت فيه ملفين، {}"
+msgstr[3] "تورنت فيه {n} ملفات، {}"
+msgstr[4] "تورنت فيه {n} ملفًا، {}"
+msgstr[5] "تورنت فيه {n} ملف، {}"
+
+msgid "Pause {n} download that cannot be resumed?"
+msgid_plural "Pause {n} downloads that cannot be resumed?"
+msgstr[0] "إيقاف التنزيلات مؤقتًا؟"
+msgstr[1] "إيقاف تنزيل لا يمكن استئنافه؟"
+msgstr[2] "إيقاف تنزيلين لا يمكن استئنافهما؟"
+msgstr[3] "إيقاف {n} تنزيلات لا يمكن استئنافها؟"
+msgstr[4] "إيقاف {n} تنزيلًا لا يمكن استئنافها؟"
+msgstr[5] "إيقاف {n} تنزيل لا يمكن استئنافها؟"
+
+msgid "{n} person"
+msgid_plural "{n} people"
+msgstr[0] "لا أحد"
+msgstr[1] "شخص واحد"
+msgstr[2] "شخصان"
+msgstr[3] "{n} أشخاص"
+msgstr[4] "{n} شخصًا"
+msgstr[5] "{n} شخص"
+
+msgid "{n} connection, limited to {}"
+msgid_plural "{n} connections, limited to {}"
+msgstr[0] "لا اتصالات، بحد أقصى {}"
+msgstr[1] "اتصال واحد، بحد أقصى {}"
+msgstr[2] "اتصالان، بحد أقصى {}"
+msgstr[3] "{n} اتصالات، بحد أقصى {}"
+msgstr[4] "{n} اتصالًا، بحد أقصى {}"
+msgstr[5] "{n} اتصال، بحد أقصى {}"
+
+msgid "{n} connection"
+msgid_plural "{n} connections"
+msgstr[0] "لا اتصالات"
+msgstr[1] "اتصال واحد"
+msgstr[2] "اتصالان"
+msgstr[3] "{n} اتصالات"
+msgstr[4] "{n} اتصالًا"
+msgstr[5] "{n} اتصال"
+
+msgid "ZIP with {n} file"
+msgid_plural "ZIP with {n} files"
+msgstr[0] "ملف ZIP فارغ"
+msgstr[1] "ZIP فيه ملف واحد"
+msgstr[2] "ZIP فيه ملفين"
+msgstr[3] "ZIP فيه {n} ملفات"
+msgstr[4] "ZIP فيه {n} ملفًا"
+msgstr[5] "ZIP فيه {n} ملف"
+
+msgid "{n} video in {}"
+msgid_plural "{n} videos in {}"
+msgstr[0] "لا مقاطع فيديو في {}"
+msgstr[1] "مقطع فيديو واحد في {}"
+msgstr[2] "مقطعا فيديو في {}"
+msgstr[3] "{n} مقاطع فيديو في {}"
+msgstr[4] "{n} مقطع فيديو في {}"
+msgstr[5] "{n} مقطع فيديو في {}"
+
+msgid "{n} download"
+msgid_plural "{n} downloads"
+msgstr[0] "لا تنزيلات"
+msgstr[1] "تنزيل واحد"
+msgstr[2] "تنزيلين"
+msgstr[3] "{n} تنزيلات"
+msgstr[4] "{n} تنزيلًا"
+msgstr[5] "{n} تنزيل"
+
+msgid "{n} second left."
+msgid_plural "{n} seconds left."
+msgstr[0] "الآن."
+msgstr[1] "بقيت ثانية واحدة."
+msgstr[2] "بقيت ثانيتان."
+msgstr[3] "بقيت {n} ثوانٍ."
+msgstr[4] "بقيت {n} ثانية."
+msgstr[5] "بقيت {n} ثانية."
+
+msgid "{n} file, pages searched: {}"
+msgid_plural "{n} files, pages searched: {}"
+msgstr[0] "لا ملفات، الصفحات التي بُحث فيها: {}"
+msgstr[1] "ملف واحد، الصفحات التي بُحث فيها: {}"
+msgstr[2] "ملفان، الصفحات التي بُحث فيها: {}"
+msgstr[3] "{n} ملفات، الصفحات التي بُحث فيها: {}"
+msgstr[4] "{n} ملفًا، الصفحات التي بُحث فيها: {}"
+msgstr[5] "{n} ملف، الصفحات التي بُحث فيها: {}"
+
+msgid "{n} file so far, pages searched: {}"
+msgid_plural "{n} files so far, pages searched: {}"
+msgstr[0] "لا ملفات حتى الآن، الصفحات التي بُحث فيها: {}"
+msgstr[1] "ملف واحد حتى الآن، الصفحات التي بُحث فيها: {}"
+msgstr[2] "ملفان حتى الآن، الصفحات التي بُحث فيها: {}"
+msgstr[3] "{n} ملفات حتى الآن، الصفحات التي بُحث فيها: {}"
+msgstr[4] "{n} ملفًا حتى الآن، الصفحات التي بُحث فيها: {}"
+msgstr[5] "{n} ملف حتى الآن، الصفحات التي بُحث فيها: {}"
+
+msgid "Download manager for Windows"
+msgstr "مدير تنزيلات لويندوز"
+
+msgid "Version {}"
+msgstr "الإصدار {}"
+
+msgid "Minzal"
+msgstr "منزال"

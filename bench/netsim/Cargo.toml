@@ -1,0 +1,10 @@
+[package]
+name = "netsim"
+description = "A TCP relay that behaves like a distant or limited server. For benchmarks only"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tokio.workspace = true

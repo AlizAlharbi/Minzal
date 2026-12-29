@@ -1,0 +1,111 @@
+import { Theme } from "theme.slint";
+
+component WindowButton {
+    in property <image> icon;
+    in property <string> text;
+    in property <bool> danger;
+    callback clicked;
+
+    width: 46px;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        background: !touch.has-hover ? transparent
+            : root.danger ? (touch.pressed ? #a81c12 : #c42b1c)
+            : touch.pressed ? Theme.track : Theme.hover;
+    }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    Image {
+        width: 15px;
+        height: 15px;
+        source: root.icon;
+        colorize: root.danger && touch.has-hover ? white : Theme.text;
+    }
+}
+
+export global TitleBar {
+    /// Asks for the system's own menu for the window, at this place in it.
+    callback menu(length, length);
+}
+
+/// A window that draws its own title bar. Every window of the app is one.
+export component AppWindow inherits Window {
+    /// What the bar says, if that is not the title.
+    in property <string> heading: self.title;
+    /// Dialogs can only be closed.
+    in property <bool> dialog: true;
+
+    // Windows draws a line and a shadow around the window by itself.
+    private property <bool> framed: Platform.os != OperatingSystemType.windows && !root.maximized && !root.full-screen;
+
+    no-frame: true;
+    resize-border-width: root.maximized || root.full-screen ? 0px : 5px;
+    icon: @image-url("icons/app.svg");
+    background: Theme.window;
+    default-font-size: 13px;
+
+    VerticalLayout {
+        bar := Rectangle {
+            height: 36px;
+            background: Theme.panel;
+            WindowMoveArea {
+                TouchArea {
+                    double-clicked => {
+                        if (!root.dialog) { root.maximized = !root.maximized; }
+                    }
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.up && e.button == PointerEventButton.right) {
+                            TitleBar.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+                        }
+                    }
+                }
+            }
+            HorizontalLayout {
+                padding-left: 12px;
+                spacing: 8px;
+                Image {
+                    y: (parent.height - self.height) / 2;
+                    width: 18px;
+                    height: 18px;
+                    source: @image-url("icons/app-small.svg");
+                }
+                Text {
+                    text: root.heading;
+                    color: Theme.text;
+                    font-size: Theme.body;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                    horizontal-alignment: left;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                }
+                HorizontalLayout {
+                    if !root.dialog: WindowButton {
+                        text: @tr("Minimize");
+                        icon: @image-url("icons/minimize.svg");
+                        clicked => { root.minimized = true; }
+                    }
+                    if !root.dialog: WindowButton {
+                        text: root.maximized ? @tr("Restore") : @tr("Maximize");
+                        icon: root.maximized ? @image-url("icons/restore.svg") : @image-url("icons/maximize.svg");
+                        clicked => { root.maximized = !root.maximized; }
+                    }
+                    WindowButton {
+                        text: @tr("Close");
+                        danger: true;
+                        icon: @image-url("icons/close.svg");
+                        clicked => { root.close(); }
+                    }
+                }
+            }
+        }
+        @children
+    }
+
+    if root.framed: Rectangle {
+        border-width: 1px;
+        border-color: Theme.line;
+    }
+}

@@ -1,0 +1,163 @@
+import { Theme } from "theme.slint";
+
+/// A button of the toolbar: an icon with a word next to it.
+export component ToolButton {
+    in property <image> icon;
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> primary;
+    in property <bool> on;
+    // Only the icon, where there is little room.
+    in property <bool> compact;
+    callback clicked;
+
+    private property <color> ink: !enabled ? Theme.muted.with-alpha(0.45)
+        : primary ? Theme.on-accent : on ? Theme.accent : Theme.text;
+
+    height: 34px;
+    horizontal-stretch: 0;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => { if (root.enabled) { root.clicked(); } }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        key-pressed(e) => {
+            if (e.text == " " || e.text == Key.Return) { root.clicked(); return accept; }
+            reject
+        }
+    }
+
+    Rectangle {
+        border-radius: Theme.radius;
+        background: root.primary && root.enabled ? (touch.has-hover ? Theme.accent.brighter(8%) : Theme.accent)
+            : root.on ? Theme.accent-soft
+            : touch.has-hover && root.enabled ? Theme.hover : transparent;
+        border-width: focus.has-focus ? 2px : 0px;
+        border-color: Theme.accent;
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 9px;
+        padding-right: 11px;
+        spacing: 6px;
+        if root.icon.width > 0: Image {
+            y: (parent.height - self.height) / 2;
+            width: 18px;
+            height: 18px;
+            source: root.icon;
+            colorize: root.ink;
+        }
+        if root.text != "" && !root.compact: Text {
+            text: root.text;
+            color: root.ink;
+            font-size: Theme.body;
+            vertical-alignment: center;
+        }
+    }
+}
+
+/// One line of the list on the left.
+export component SideItem {
+    in property <image> icon;
+    in property <string> text;
+    in property <int> count;
+    in property <bool> selected;
+    in property <bool> dimmed;
+    callback clicked;
+
+    height: 32px;
+    accessible-role: list-item;
+    accessible-label: text;
+    accessible-item-selected: selected;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        border-radius: Theme.radius;
+        background: root.selected ? Theme.accent-soft : touch.has-hover ? Theme.hover : transparent;
+    }
+    touch := TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 9px;
+        Image {
+            y: (parent.height - self.height) / 2;
+            width: 17px;
+            height: 17px;
+            source: root.icon;
+            colorize: root.selected ? Theme.accent : Theme.muted;
+        }
+        Text {
+            text: root.text;
+            color: root.dimmed ? Theme.muted : Theme.text;
+            font-size: Theme.body;
+            font-weight: root.selected ? 600 : 400;
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+        if root.count > 0: Text {
+            text: root.count;
+            color: Theme.muted;
+            font-size: Theme.small;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component Label inherits Text {
+    color: Theme.text;
+    font-size: Theme.body;
+    vertical-alignment: center;
+}
+
+export component Hint inherits Text {
+    color: Theme.muted;
+    font-size: Theme.small;
+    wrap: word-wrap;
+}
+
+export struct Piece {
+    start: float,
+    length: float,
+    active: bool,
+}
+
+/// The file from start to end: what is on disk, and where connections are.
+export component PieceMap {
+    in property <[Piece]> pieces;
+    height: 16px;
+    Rectangle {
+        background: Theme.track;
+        border-radius: 3px;
+        clip: true;
+        for p in root.pieces: Rectangle {
+            x: parent.width * p.start;
+            width: max(1px, parent.width * p.length);
+            background: p.active ? Theme.accent : Theme.accent.with-alpha(0.55);
+        }
+    }
+}
+
+export component Bar {
+    in property <float> value;
+    in property <color> color: Theme.accent;
+    height: 3px;
+    Rectangle {
+        background: Theme.track;
+        border-radius: 1.5px;
+        Rectangle {
+            x: 0;
+            width: parent.width * clamp(root.value, 0, 1);
+            background: root.color;
+            border-radius: 1.5px;
+        }
+    }
+}

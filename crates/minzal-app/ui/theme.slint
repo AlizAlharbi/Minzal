@@ -1,0 +1,31 @@
+import { Palette } from "std-widgets.slint";
+
+export global Theme {
+    // `Palette.color-scheme` stays "unknown" while the system decides, so this
+    // looks at what the standard widgets made of it.
+    property <color> base: Palette.background;
+    out property <bool> dark: base.red < 128;
+
+    out property <color> window: dark ? #16181b : #f3f5f7;
+    out property <color> panel: dark ? #1c1f23 : #ffffff;
+    out property <color> line: dark ? #2d3238 : #dfe3e8;
+    out property <color> text: dark ? #e8ebee : #1a2026;
+    out property <color> muted: dark ? #969fa9 : #5b6671;
+    // The accent of the standard widgets, so that everything matches.
+    out property <color> accent: Palette.accent-background;
+    out property <color> on-accent: Palette.accent-foreground;
+    out property <color> accent-soft: accent.mix(panel, dark ? 25% : 14%);
+    out property <color> hover: dark ? #24282d : #eef1f4;
+    out property <color> track: dark ? #ffffff1f : #1a20261c;
+    out property <color> bad: dark ? #f08a7c : #b3301f;
+    out property <color> wait: dark ? #d8b45a : #8a6100;
+
+    // Windows are mirrored for languages like Arabic. The translation of this
+    // text says so, which makes it change together with all others.
+    out property <bool> rtl: @tr("ltr") == "rtl";
+
+    out property <length> small: 12px;
+    out property <length> body: 13px;
+    out property <length> title: 15px;
+    out property <length> radius: 6px;
+}

@@ -1,0 +1,317 @@
+import { Button, CheckBox, ListView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { AppWindow } from "window.slint";
+import { Icons, RowState } from "main.slint";
+import { Bar, Piece, PieceMap } from "widgets.slint";
+
+export struct Transfer {
+    id: int,
+    name: string,
+    kind: int,
+    state: RowState,
+    // Size and origin, such as "104 MB from example.com".
+    detail: string,
+    folder: string,
+    progress: float,
+    // In a word or as a percentage.
+    status: string,
+    amount: string,
+    connections: string,
+    speed: string,
+    left: string,
+    problem: string,
+    // Something that can be unpacked.
+    archive: bool,
+    unpacking: bool,
+    // It failed, and the page with the link is known.
+    page: bool,
+}
+
+/// Something that can be pulled out of the window into another program.
+component Draggable {
+    in property <string> label;
+    in property <bool> large;
+    callback drag;
+    callback open;
+    out property <bool> hover: touch.has-hover;
+
+    property <bool> dragged;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { root.open(); }
+
+    Rectangle {
+        border-radius: root.large ? 10px : Theme.radius;
+        border-width: root.large ? 1px : 0px;
+        border-color: touch.has-hover ? Theme.accent : Theme.line;
+        background: touch.pressed ? Theme.accent-soft : root.large ? Theme.panel : touch.has-hover ? Theme.hover : transparent;
+    }
+    touch := TouchArea {
+        mouse-cursor: self.pressed ? grabbing : grab;
+        moved => {
+            if (self.pressed && !root.dragged
+                && (abs(self.mouse-x - self.pressed-x) > 6px || abs(self.mouse-y - self.pressed-y) > 6px)) {
+                root.dragged = true;
+                root.drag();
+            }
+        }
+        changed pressed => { root.dragged = false; }
+        double-clicked => { root.open(); }
+    }
+    @children
+}
+
+component Tile {
+    in property <int> kind;
+    in property <length> size;
+    width: size;
+    height: size;
+    Rectangle {
+        border-radius: root.size / 5;
+        background: Theme.accent-soft;
+    }
+    Image {
+        width: root.size * 0.5;
+        height: self.width;
+        source: Icons.of(root.kind);
+        colorize: Theme.accent;
+    }
+}
+
+/// The speed over the length of the file.
+component SpeedGraph {
+    in property <[float]> bars;
+    in property <string> caption;
+    height: 52px;
+    accessible-role: image;
+    accessible-label: caption;
+    Text {
+        y: 0;
+        height: 16px;
+        width: parent.width;
+        text: root.caption;
+        color: Theme.muted;
+        font-size: Theme.small;
+        horizontal-alignment: left;
+        vertical-alignment: center;
+    }
+    Rectangle {
+        y: 20px;
+        height: 32px;
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        for b[i] in root.bars: Rectangle {
+            property <length> step: (parent.width + 2px) / root.bars.length;
+            x: i * self.step;
+            width: self.step - 2px;
+            height: b > 0 ? max(2px, parent.height * b) : 0px;
+            y: parent.height - self.height;
+            background: Theme.accent.with-alpha(0.5);
+        }
+    }
+}
+
+/// Two lines about a download.
+component About inherits VerticalLayout {
+    in property <Transfer> item;
+    alignment: center;
+    spacing: 5px;
+    horizontal-stretch: 1;
+    Text {
+        text: root.item.name;
+        color: Theme.text;
+        font-size: Theme.title;
+        font-weight: 600;
+        wrap: word-wrap;
+        overflow: elide;
+        max-height: 40px;
+        horizontal-alignment: left;
+    }
+    Text { text: root.item.detail; color: Theme.muted; overflow: elide; horizontal-alignment: left; }
+    @children
+}
+
+export component TransferWindow inherits AppWindow {
+    private property <bool> single: items.length == 1;
+    private property <Transfer> first: items[0];
+    private property <bool> first-done: first.state == RowState.done;
+    private property <bool> first-runs: first.state == RowState.active || first.state == RowState.queued;
+    private property <bool> all-done: done-count == items.length;
+
+    heading: single ? (first-done ? @tr("Download finished") : first.state == RowState.failed ? @tr("Download failed")
+            : first.state == RowState.paused ? @tr("Download paused") : @tr("Downloading"))
+        : all-done ? @tr("{n} download finished" | "{n} downloads finished" % items.length)
+        : failed-count > 0 ? @tr("{} of {} downloads finished, {} failed", done-count, items.length, failed-count)
+        : @tr("{} of {} downloads finished", done-count, items.length);
+    // The taskbar shows this one, so the progress comes first.
+    title: single && !first-done ? first.status + " " + first.name : self.heading;
+    width: 500px;
+    height: single ? 324px : 36px + 40px + 32px + 16px + min(items.length, 5) * 56px + 8px + (done-count > 1 ? 60px : 0px);
+
+    in property <[Transfer]> items;
+    in property <[Piece]> pieces;
+    // The speed of the only download: heights from 0 to 1, and in words.
+    in property <[float]> speeds;
+    in property <string> speed-caption;
+    in property <int> done-count;
+    in property <int> failed-count;
+    in-out property <bool> show-progress: true;
+    in-out property <bool> show-finished: true;
+    callback open(int);
+    callback reveal(int);
+    callback pause(int);
+    callback resume(int);
+    callback unpack(int);
+    callback open-page(int);
+    callback drag(int);
+    callback drag-all;
+    callback cancel;
+
+    forward-focus: scope;
+    scope := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { root.cancel(); return accept; }
+            if (e.text == Key.Return && !e.repeat && root.single && root.first-done) { root.open(root.first.id); return accept; }
+            reject
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 16px;
+
+            if root.single && root.first-done: Draggable {
+                height: 100px;
+                large: true;
+                label: root.first.name;
+                drag => { root.drag(root.first.id); }
+                open => { root.open(root.first.id); }
+                HorizontalLayout {
+                    padding: 16px;
+                    spacing: 16px;
+                    VerticalLayout { alignment: center; Tile { kind: root.first.kind; size: 64px; } }
+                    About {
+                        item: root.first;
+                        Text { text: root.first.folder; color: Theme.muted; font-size: Theme.small; overflow: elide; horizontal-alignment: left; }
+                    }
+                }
+            }
+            if root.single && root.first-done: SpeedGraph { bars: root.speeds; caption: root.speed-caption; }
+            if root.single && root.first-done: Text {
+                height: 16px;
+                text: root.first.problem != "" ? root.first.problem : @tr("Drag the file to where you need it: a folder, a chat or an e-mail.");
+                color: root.first.problem != "" ? Theme.bad : Theme.muted;
+                font-size: Theme.small;
+                overflow: elide;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+
+            if root.single && !root.first-done: HorizontalLayout {
+                height: 64px;
+                spacing: 16px;
+                VerticalLayout { alignment: center; Tile { kind: root.first.kind; size: 56px; } }
+                About { item: root.first; }
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 3px;
+                    Text { text: root.first.status; color: root.first.state == RowState.failed ? Theme.bad : Theme.text; font-size: 20px; font-weight: 600; horizontal-alignment: right; }
+                    Text { text: root.first.speed; color: Theme.muted; horizontal-alignment: right; }
+                }
+            }
+            if root.single && !root.first-done: SpeedGraph { bars: root.speeds; caption: root.speed-caption; }
+            if root.single && !root.first-done: VerticalLayout {
+                height: 52px;
+                spacing: 8px;
+                PieceMap { pieces: root.pieces; }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Text {
+                        text: root.first.problem != "" ? root.first.problem
+                            : root.first.connections != "" ? @tr("{}, {}", root.first.amount, root.first.connections) : root.first.amount;
+                        color: root.first.state == RowState.failed ? Theme.bad : Theme.muted;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                        horizontal-alignment: left;
+                    }
+                    Text { text: root.first.left != "" ? @tr("{} left", root.first.left) : ""; color: Theme.muted; horizontal-alignment: right; }
+                }
+            }
+
+            if !root.single: Rectangle {
+                height: min(root.items.length, 5) * 56px + 8px;
+                border-radius: 10px;
+                border-width: 1px;
+                border-color: Theme.line;
+                background: Theme.panel;
+                ListView {
+                    x: 4px;
+                    y: 4px;
+                    width: parent.width - 8px;
+                    height: parent.height - 8px;
+                    for t in root.items: Rectangle {
+                        property <bool> done: t.state == RowState.done;
+                        height: 56px;
+                        if done: Draggable {
+                            label: t.name;
+                            drag => { root.drag(t.id); }
+                            open => { root.open(t.id); }
+                        }
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 12px;
+                            VerticalLayout { alignment: center; Tile { kind: t.kind; size: 36px; } }
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 3px;
+                                horizontal-stretch: 1;
+                                Text { text: t.name; color: Theme.text; overflow: elide; horizontal-alignment: left; }
+                                if !done: Bar { value: t.progress; color: t.state == RowState.active ? Theme.accent : t.state == RowState.failed ? Theme.bad : Theme.muted; }
+                                Text {
+                                    text: done ? t.detail : t.problem != "" ? t.problem
+                                        : t.speed == "" ? t.status : t.left == "" ? @tr("{}, {}", t.status, t.speed) : @tr("{}, {}, {} left", t.status, t.speed, t.left);
+                                    color: Theme.muted;
+                                    font-size: Theme.small;
+                                    overflow: elide;
+                                    horizontal-alignment: left;
+                                }
+                            }
+                            if done: VerticalLayout { alignment: center; Button { text: @tr("Open"); clicked => { root.open(t.id); } } }
+                            if done: VerticalLayout { alignment: center; Button { text: @tr("Folder"); clicked => { root.reveal(t.id); } } }
+                            if t.state == RowState.active || t.state == RowState.queued: VerticalLayout { alignment: center; Button { text: @tr("Pause"); clicked => { root.pause(t.id); } } }
+                            if t.state == RowState.paused || t.state == RowState.failed: VerticalLayout { alignment: center; Button { text: @tr("Resume"); clicked => { root.resume(t.id); } } }
+                        }
+                    }
+                }
+            }
+            if !root.single && root.done-count > 1: Draggable {
+                height: 44px;
+                large: true;
+                label: @tr("All files");
+                drag => { root.drag-all(); }
+                Text { text: @tr("Drag here to take the file" | "Drag here to take all {n} files" % root.done-count); color: Theme.muted; }
+            }
+
+            HorizontalLayout {
+                height: 32px;
+                spacing: 8px;
+                if root.single ? root.first-done : root.all-done: CheckBox { text: @tr("Show this when finished"); checked <=> root.show-finished; }
+                if !(root.single ? root.first-done : root.all-done): CheckBox { text: @tr("Show this while downloading"); checked <=> root.show-progress; }
+                Rectangle { horizontal-stretch: 1; }
+                if root.single && root.first-done && root.first.archive: Button {
+                    text: root.first.unpacking ? @tr("Unpacking") : @tr("Unpack");
+                    enabled: !root.first.unpacking;
+                    clicked => { root.unpack(root.first.id); }
+                }
+                if root.single && root.first-done: Button { text: @tr("Show in folder"); clicked => { root.reveal(root.first.id); } }
+                if root.single && root.first-done: Button { text: @tr("Open"); primary: true; clicked => { root.open(root.first.id); } }
+                if !(root.single && root.first-done): Button { text: root.all-done ? @tr("Close") : @tr("Hide"); clicked => { root.cancel(); } }
+                if root.single && root.first-runs: Button { text: @tr("Pause"); clicked => { root.pause(root.first.id); } }
+                if root.single && root.first.page: Button { text: @tr("Get a new link"); clicked => { root.open-page(root.first.id); } }
+                if root.single && !root.first-runs && !root.first-done: Button {
+                    text: root.first.state == RowState.failed ? @tr("Try again") : @tr("Resume");
+                    primary: true;
+                    clicked => { root.resume(root.first.id); }
+                }
+            }
+        }
+    }
+}

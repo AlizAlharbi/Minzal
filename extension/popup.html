@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Minzal</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <p id="problem" role="alert" hidden></p>
+    <section>
+      <h1 data-text="videos_here"></h1>
+      <ul id="media"></ul>
+      <div id="none">
+        <p data-text="none_yet"></p>
+        <button id="look" data-text="search_page"></button>
+      </div>
+    </section>
+    <div id="choices">
+      <label><input type="checkbox" id="enabled" /> <span data-text="take_over"></span></label>
+      <label><input type="checkbox" id="button" /> <span><span data-text="button_on_videos"></span> <small id="hidden-here"></small></span></label>
+    </div>
+    <div class="row">
+      <button id="links" data-text="all_links"></button>
+      <button id="show" data-text="open_minzal"></button>
+    </div>
+    <script src="rules.js"></script>
+    <script src="texts.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

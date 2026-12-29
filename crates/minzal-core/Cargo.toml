@@ -1,0 +1,38 @@
+[package]
+name = "minzal-core"
+description = "Everything that outlives a single transfer: list, queues, schedule, settings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+minzal-engine.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+parking_lot.workspace = true
+url.workspace = true
+tracing.workspace = true
+percent-encoding.workspace = true
+zip.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+anyhow = "1"
+base64 = "0.22"
+librqbit.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+interprocess = { version = "2.4", features = ["tokio"] }
+dirs = "6"
+sevenz-rust2 = { version = "0.30.0", default-features = false }
+tar = { version = "0.4.47", default-features = false }
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security_Cryptography", "Win32_System_SystemServices", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+tempfile = "3"
